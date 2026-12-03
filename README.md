@@ -2,7 +2,7 @@
 
 27の国・地域の物価を「円でいくら？」「日本の何倍？」でひと目でくらべるアプリです。
 
-公開予定URL：https://world-price.netlify.app/
+公開予定URL：https://bukka-monosashi.netlify.app/
 
 ## できること
 
