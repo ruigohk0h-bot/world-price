@@ -742,7 +742,7 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
     }catch(e){}
     $('#live').classList.toggle('on', S.rateLive);
     $('#liveTxt').textContent = S.rateLive ? `為替 ${S.rateDate}` : S.rateDate ? `為替 ${S.rateDate}（保存分）` : '為替 目安値';
-    const f = `為替：${S.rateLive ? S.rateDate + ' 自動更新' : '目安値'}<br>値段・給料：${S.data.updated} 時点の目安（Numbeo都市別データ・ビッグマック指数・各国の公式料金など）<br>平均月収は主に大都市の手取り<br>旅行1日＝ホテル1泊・食事2.5回・コーヒー・ビール2杯・電車4回・タクシー1回`;
+    const f = `為替：${S.rateLive ? S.rateDate + ' 自動更新' : '目安値'}<br>値段・給料：${S.data.updated} 時点の目安（Numbeo都市別データ・ビッグマック指数・各国の公式料金など）<br>平均月収：日本は全国平均の手取り、他の国は主に大都市の手取り<br>旅行1日＝ホテル1泊・食事2.5回・コーヒー・ビール2杯・電車4回・タクシー1回`;
     $('#foot').innerHTML = f; $('#foot2').innerHTML = f;
   }
 
