@@ -27,17 +27,18 @@
   --cheap:#2850b8; --mid:#9b9384; --pricey:#d8452c; --stamp:#d8452c; --land:#e2dacb;
   --serif:"Fraunces","Times New Roman",serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --h0:#1d4396; --h1:#4a6fc4; --h2:#9fb3df; --h3:#ddd5c5; --h4:#eaa995; --h5:#d96a50; --h6:#a8321d;
   --sans:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --paper:#15140f; --paper2:#1f1d17; --card:#1b1a14; --ink:#efe9dc; --ink2:#c9c1b1; --muted:#8c8576; --rule:#34302a;
-    --cheap:#7d9cf0; --mid:#7f786b; --pricey:#f0735a; --stamp:#f0735a; --land:#3a362e;
+    --cheap:#7d9cf0; --mid:#7f786b; --pricey:#f0735a; --stamp:#f0735a; --land:#3a362e; --h0:#8eabf5; --h1:#5677c9; --h2:#33456f; --h3:#3a372f; --h4:#6b3a2d; --h5:#b5543c; --h6:#f08a72;
   }
 }
 :root[data-theme="dark"]{
   --paper:#15140f; --paper2:#1f1d17; --card:#1b1a14; --ink:#efe9dc; --ink2:#c9c1b1; --muted:#8c8576; --rule:#34302a;
-  --cheap:#7d9cf0; --mid:#7f786b; --pricey:#f0735a; --stamp:#f0735a; --land:#3a362e;
+  --cheap:#7d9cf0; --mid:#7f786b; --pricey:#f0735a; --stamp:#f0735a; --land:#3a362e; --h0:#8eabf5; --h1:#5677c9; --h2:#33456f; --h3:#3a372f; --h4:#6b3a2d; --h5:#b5543c; --h6:#f08a72;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
@@ -65,6 +66,10 @@ button{cursor:pointer}
 .modes button[aria-pressed="true"]{color:var(--ink);font-weight:700}
 .modes button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
 .modes .hint{margin-left:auto;align-self:center;padding-bottom:10px}
+#tab-world .modes{gap:18px;overflow-x:auto;scrollbar-width:none}
+#tab-world .modes button{white-space:nowrap}
+.wnote{margin:12px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.wnote b{color:var(--ink);font-weight:700}
 
 /* ruler */
 .ruler{position:relative;margin:22px -20px 0;user-select:none;overflow-x:auto;scrollbar-width:none;
@@ -170,6 +175,42 @@ button{cursor:pointer}
 .cta{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:24px;border:0;background:var(--ink);color:var(--paper);border-radius:6px;padding:15px 18px;font-weight:700;font-size:15px}
 .cta span{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.08em}
 
+/* world heatmap */
+.wmap{position:relative;margin:18px -20px 0;background:var(--card);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);overflow:hidden;min-height:180px}
+.wmap svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+.wmap .sphere{fill:var(--card)}
+.wmap .grat{fill:none;stroke:var(--rule);stroke-width:.5;stroke-dasharray:2 3;vector-effect:non-scaling-stroke}
+.wmap .cty{stroke:var(--card);stroke-width:.4;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .3s}
+.wmap .cty.sel{stroke:var(--ink);stroke-width:1}
+.zoomrow{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--ink);border-radius:3px;margin-top:12px;overflow:hidden}
+.zoomrow button{border:0;background:none;padding:7px 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em}
+.zoomrow button+button{border-left:1px solid var(--ink)}
+.zoomrow button.on{background:var(--ink);color:var(--paper)}
+.wlegend{display:flex;gap:2px;margin-top:16px}
+.wlegend div{flex:1;display:flex;flex-direction:column;gap:5px}
+.wlegend i{display:block;height:10px}
+.wlegend span{font-family:var(--mono);font-size:9.5px;color:var(--muted);text-align:center;white-space:nowrap}
+.wends{display:flex;justify-content:space-between;margin-top:6px}
+.wcard{margin-top:20px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0 16px;min-height:96px}
+.wcard .top{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center}
+.wcard img{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--rule)}
+.wcard .wn{font-size:19px;font-weight:700;line-height:1.3}
+.wcard .wv{text-align:right;line-height:1}
+.wcard .wv .mono{font-size:9.5px}
+.wcard .wv .num{font-size:40px}
+.wcard .wv .x{font-family:var(--serif);font-size:20px}
+.wcard .sub{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:var(--ink2)}
+.wcard .sub b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.wcard .cta{margin-top:14px}
+.wcard .empty{color:var(--muted);font-size:14px;padding-top:24px;text-align:center}
+.tops{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.tops ol{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--ink)}
+.tops button{display:grid;grid-template-columns:14px 18px 1fr auto;gap:7px;align-items:center;width:100%;border:0;border-bottom:1px dotted var(--rule);background:none;padding:8px 0;font-size:13px;text-align:left}
+.tops .r{font-family:var(--serif);color:var(--muted);font-size:15px}
+.tops img{width:18px;height:18px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--rule)}
+.tops .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tops .v{font-family:var(--mono);font-size:11.5px;font-weight:500}
+
 /* calculator */
 .curs{display:flex;gap:8px;overflow-x:auto;margin:22px -20px 0;padding:2px 20px 10px;scrollbar-width:none;scroll-snap-type:x proximity}
 .curs::-webkit-scrollbar{display:none}
@@ -196,8 +237,8 @@ button{cursor:pointer}
 /* tabbar */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border-top:1px solid var(--ink);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs .wrap{display:grid;grid-template-columns:1fr 1fr}
-nav.tabs button{border:0;background:none;padding:14px 0 15px;font-size:14px;color:var(--muted);font-weight:500;display:flex;justify-content:center;align-items:baseline;gap:8px}
+nav.tabs .wrap{display:grid;grid-template-columns:1fr 1fr 1fr}
+nav.tabs button{border:0;background:none;padding:14px 0 15px;font-size:13.5px;white-space:nowrap;color:var(--muted);font-weight:500;display:flex;justify-content:center;align-items:baseline;gap:8px}
 nav.tabs button .mono{font-size:10px}
 nav.tabs button[aria-selected="true"]{color:var(--ink);font-weight:700}
 nav.tabs button[aria-selected="true"] .mono{color:var(--stamp)}
@@ -235,21 +276,37 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
 
     <div class="shead">
       <span class="mono" id="listHead">Ranking</span>
-      <div class="views" role="group" aria-label="表示">
-        <button data-view="list" aria-pressed="true">LIST</button>
-        <button data-view="map" aria-pressed="false">MAP</button>
-      </div>
     </div>
     <ol class="list" id="list"></ol>
-    <div id="mapwrap" hidden>
-      <div class="mapbox">
-        <div class="mapbtns"><button data-zoom="world" class="on">WORLD</button><button data-zoom="asia">ASIA</button></div>
-        <div id="map"><div class="maploading mono">Loading map…</div></div>
-        <div class="legend"><span class="mono" id="legL">安い</span><span class="grad"></span><span class="mono" id="legR">高い</span></div>
-      </div>
-    </div>
 
     <p class="foot mono" id="foot"></p>
+  </section>
+
+  <!-- 世界地図 -->
+  <section id="tab-world" hidden>
+    <div class="title">
+      <h1>世界を<br><em>色</em>でみる</h1>
+      <p id="wLead">世界の国・地域を、日本とくらべて塗り分けました。</p>
+    </div>
+    <div class="modes" role="group" aria-label="色分け">
+      <button data-wmode="price" aria-pressed="true">物価</button>
+      <button data-wmode="rich" aria-pressed="false">豊かさ</button>
+      <button data-wmode="grow" aria-pressed="false">成長</button>
+      <button data-wmode="bigmac" aria-pressed="false">ビッグマック</button>
+    </div>
+    <p class="wnote" id="wNote"></p>
+    <div class="wmap" id="wmap"><div class="maploading mono">Loading map…</div></div>
+    <div class="zoomrow" id="wzoom">
+      <button data-wz="world" class="on">WORLD</button><button data-wz="asia">ASIA</button><button data-wz="europe">EUROPE</button><button data-wz="americas">AMERICAS</button><button data-wz="africa">AFRICA</button>
+    </div>
+    <div class="wlegend" id="wlegend"></div>
+    <div class="wends"><span class="mono" id="wL">← 安い</span><span class="mono" id="wR">高い →</span></div>
+    <div class="wcard" id="wcard"></div>
+    <div class="tops">
+      <div><span class="mono" id="topLh"></span><ol id="topL"></ol></div>
+      <div><span class="mono" id="topRh"></span><ol id="topR"></ol></div>
+    </div>
+    <p class="foot mono" id="foot3"></p>
   </section>
 
   <!-- 電卓 -->
@@ -280,7 +337,8 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
 
 <nav class="tabs"><div class="wrap" role="tablist">
   <button role="tab" data-tab="rank" aria-selected="true"><span class="mono">01</span>ランキング</button>
-  <button role="tab" data-tab="calc" aria-selected="false"><span class="mono">02</span>電卓</button>
+  <button role="tab" data-tab="world" aria-selected="false"><span class="mono">02</span>世界地図</button>
+  <button role="tab" data-tab="calc" aria-selected="false"><span class="mono">03</span>電卓</button>
 </div></nav>
 
 <script>
@@ -392,11 +450,9 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
         <span class="val"><span class="num" style="color:${col}">${fmtR(r)}</span><span class="x" style="color:${col}">×</span><small>${sub}</small></span>
       </button></li>`;
     }).join('');
-    $('#legL').textContent = S.mode === 'travel' ? '安い' : '豊か';
-    $('#legR').textContent = S.mode === 'travel' ? '高い' : '苦しい';
   }
 
-  function renderAll(){ renderRuler(); renderList(); if (S.mapReady) paintMap() }
+  function renderAll(){ renderRuler(); renderList() }
 
   // ---------- 詳細（チケット） ----------
   function openSheet(id){
@@ -439,54 +495,132 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
   }
   function closeSheet(){ $('#sheet').classList.remove('on'); $('#backdrop').classList.remove('on'); document.body.style.overflow = '' }
 
-  // ---------- 地図 ----------
+  // ---------- 世界地図（ヒートマップ） ----------
   const loadScript = src => new Promise((ok,ng) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ng; document.head.appendChild(s) });
-  let M = {};
-  async function initMap(){
-    if (S.mapReady || M.loading) return;
-    M.loading = true;
+  const REGION_JA = { 'East Asia & Pacific':'東アジア・太平洋', 'Europe & Central Asia':'ヨーロッパ・中央アジア', 'Latin America & Caribbean':'中南米',
+    'Middle East, North Africa, Afghanistan & Pakistan':'中東・北アフリカ', 'North America':'北米', 'South Asia':'南アジア', 'Sub-Saharan Africa':'アフリカ（サハラ以南）' };
+  // 色分けの種類。区切りは7段階。good=値が大きいほど青（うれしい）か
+  const WM = {
+    price: { label:'物価', bins:[0.4, 0.6, 0.85, 1.15, 1.4, 1.7], good:false, L:'← 安い', R:'高い →', topL:'安い国 TOP5', topR:'高い国 TOP5', unit:'×' },
+    rich:  { label:'豊かさ', bins:[0.25, 0.5, 0.8, 1.2, 1.5, 2], good:true, L:'← 所得が低い', R:'豊か →', topL:'豊かな国 TOP5', topR:'所得が低い国 TOP5', unit:'×' },
+    grow:  { label:'成長', bins:[-1, 1, 2, 3.5, 5, 7], good:true, L:'← 縮んでいる', R:'伸びている →', topL:'伸びている国 TOP5', topR:'縮んでいる国 TOP5', unit:'%' },
+    bigmac:{ label:'ビッグマック', bins:[0.6, 0.75, 0.9, 1.15, 1.5, 2], good:false, L:'← 安い', R:'高い →', topL:'安い国 TOP5', topR:'高い国 TOP5', unit:'×' }
+  };
+  // 数字の意味（モードごとの注意書き）
+  const WNOTE = {
+    price:  '<b>国全体の物価水準</b>（家賃・サービスなども含めた平均）。観光で使うお店の値段とはずれることがあります。旅行の体感は「ランキング」タブの方が近いです。',
+    rich:   '<b>1人あたりの稼ぎ</b>を、物価の差をならして比べたもの。外国の大企業が多い国（アイルランド、シンガポールなど）は実感より高く出ます。',
+    grow:   '<b>2026年の経済成長率の見込み</b>（前年比）。小さな国や資源国、紛争のある国は年によって大きく上下します。',
+    bigmac: '<b>実際のお店の値段</b>（ビッグマック1個）を日本と比べたもの。調査のある国だけ色がつきます。'
+  };
+  const W = { list:null, mode:'price', sel:'JPN', ready:false, loading:false };
+  const dn = (() => { try { return new Intl.DisplayNames(['ja'], { type:'region' }) } catch(e){ return null } })();
+  const jaName = w => { try { const n = dn && dn.of(w.iso2); if (n && n !== w.iso2) return n } catch(e){} return w.en };
+  const wFlag = w => `https://flagcdn.com/w80/${w.iso2.toLowerCase()}.png`;
+  const fmtW = (v, m) => v == null ? '—' : m === 'grow' ? (v > 0 ? '+' : '') + v.toFixed(1) + '%' : fmtR(v) + '×';
+  function heatIndex(v, m){
+    const i = WM[m].bins.filter(t => v >= t).length;   // 0〜6（値が小さい→大きい）
+    return WM[m].good ? 6 - i : i;                     // 0=青 … 6=赤
+  }
+  // 地図の形 → 国データ（コソボは地図側に番号がないので名前で探す）
+  const wOf = f => W.byNum.get(f.id) || (f.properties.name === 'Kosovo' ? W.by3.get('XKX') : null);
+  const heatFill = (v, m) => v == null ? 'var(--land)' : `var(--h${heatIndex(v, m)})`;
+  // 文字用：淡い色だと読めないので、青／墨／赤の3つにまとめる
+  const heatText = (v, m) => { if (v == null) return 'var(--muted)'; const i = heatIndex(v, m); return i <= 2 ? 'var(--cheap)' : i >= 4 ? 'var(--pricey)' : 'var(--ink)' };
+
+  async function initWorld(){
+    if (W.ready || W.loading) return;
+    W.loading = true;
     try{
       await loadScript('https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js');
       await loadScript('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js');
-      const topo = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json')).json();
-      const W = 960;
-      const proj = d3.geoNaturalEarth1().rotate([-140,0]).fitWidth(W, {type:'Sphere'});
-      const yTop = proj([140,64])[1], yBot = proj([140,-48])[1], H = yBot - yTop;
+      const [world, topo] = await Promise.all([
+        fetch('world.json').then(r => r.json()),
+        fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json').then(r => r.json())
+      ]);
+      W.meta = world; W.list = world.countries;
+      W.list.forEach(w => { w.bigmac = w.bigmacUsd ? +(w.bigmacUsd / world.bigmacJpUsd).toFixed(3) : null });
+      W.byNum = new Map(W.list.filter(w => w.num).map(w => [w.num, w]));
+      W.by3 = new Map(W.list.map(w => [w.iso3, w]));
+
+      const Wd = 960;
+      // 日本が真ん中寄り、左にヨーロッパ・アフリカ、右にアメリカ大陸（大西洋で切る）
+      const proj = d3.geoNaturalEarth1().rotate([-152, 0]).fitWidth(Wd, { type:'Sphere' });
+      const yTop = proj([152, 80])[1], yBot = proj([152, -57])[1], H = yBot - yTop;
       const path = d3.geoPath(proj);
-      const svg = d3.select('#map').html('').append('svg').attr('viewBox', `0 ${yTop} ${W} ${H}`).attr('role','img').attr('aria-label','物価の世界地図');
+      const svg = d3.select('#wmap').html('').append('svg').attr('viewBox', `0 ${yTop} ${Wd} ${H}`).attr('role','img').attr('aria-label','世界地図の塗り分け');
       const g = svg.append('g');
+      g.append('path').attr('class','sphere').attr('d', path({ type:'Sphere' }));
       g.append('path').attr('class','grat').attr('d', path(d3.geoGraticule().step([30,30])()));
-      g.append('path').attr('class','land').attr('d', path(topojson.feature(topo, topo.objects.land)));
-      const dots = g.append('g').selectAll('g').data(S.data.countries).join('g')
-        .attr('transform', c => `translate(${proj([c.lon,c.lat])})`).style('cursor','pointer')
-        .on('click', (e,c) => openSheet(c.id));
-      dots.append('circle');
-      dots.append('text').attr('class','maplabel');
-      const size = k => {
-        const s = 1/Math.sqrt(k);
-        dots.select('circle').attr('r', 14*s).attr('stroke-width', 3/k);
-        dots.select('text').attr('font-size', 21*s).attr('x', 19*s).attr('y', 7*s).attr('stroke-width', 6/k).attr('display', k >= 1.8 ? null : 'none');
-      };
-      const zoom = d3.zoom().scaleExtent([1,8]).translateExtent([[0,yTop],[W,yBot]]).on('zoom', e => { g.attr('transform', e.transform); size(e.transform.k) });
+      const feats = topojson.feature(topo, topo.objects.countries).features.filter(f => f.id !== '010'); // 南極は除く
+      W.paths = g.append('g').selectAll('path').data(feats).join('path')
+        .attr('class','cty').attr('d', path)
+        .on('click', (e, f) => { const w = wOf(f); selectWorld(w ? w.iso3 : null, f.properties.name) });
+      const zoom = d3.zoom().scaleExtent([1, 12]).translateExtent([[0, yTop], [Wd, yBot]]).on('zoom', e => g.attr('transform', e.transform));
       svg.call(zoom);
-      M = { svg, zoom, proj, dots, W, yTop, H };
-      size(1);
-      $$('[data-zoom]').forEach(b => b.onclick = () => { $$('[data-zoom]').forEach(x => x.classList.toggle('on', x===b)); zoomTo(b.dataset.zoom) });
-      S.mapReady = true; paintMap();
+      Object.assign(W, { svg, zoom, proj, Wd, yTop, H, ready:true });
+      $('#wLead').textContent = `${W.list.length}の国・地域を、日本とくらべて塗り分けました。`;
+      $('#foot3').innerHTML = `出典：IMF World Economic Outlook（${world.year}年の推計値）／The Economist ビッグマック指数（${world.bigmacDate}調査）<br>物価＝GDPベースの物価水準（日本＝1）／豊かさ＝1人あたりGDP・購買力平価（日本＝1）<br>成長＝実質GDP成長率の見込み（前年比）／ビッグマック＝1個の値段（日本＝1）<br>年単位の値なので、毎日の為替の動きは入っていません。`;
+      paintWorld();
     }catch(err){
-      $('#map').innerHTML = '<div class="maploading mono">地図を読み込めませんでした</div>';
-      M.loading = false;
+      $('#wmap').innerHTML = '<div class="maploading mono">地図を読み込めませんでした</div>';
+      W.loading = false;
     }
   }
-  function paintMap(){
-    M.dots.select('circle').attr('fill', c => c.id === 'JP' ? getComputedStyle(document.documentElement).getPropertyValue('--ink') : colorFor(goodness(c)));
-    M.dots.select('text').text(c => `${c.name} ${fmtR(ratio(c))}`);
+
+  function paintWorld(){
+    const m = W.mode, cfg = WM[m], th = cfg.bins;
+    W.paths.style('fill', f => { const w = wOf(f); return w ? heatFill(w[m], m) : 'var(--land)' });
+    $('#wNote').innerHTML = WNOTE[m];
+    // 凡例（左＝青、右＝赤にそろえる）
+    let caps = m === 'grow'
+      ? [`<${th[0]}%`, ...th.slice(0,5).map(t => `${t}%`), `>${th[5]}%`]
+      : [`<${th[0]}`, ...th.slice(0,5).map((t,i) => i === 2 ? '≈1' : `${t}`), `>${th[5]}`];
+    let cols = caps.map((c, i) => cfg.good ? 6 - i : i);
+    if (cfg.good){ caps = caps.reverse(); cols = cols.reverse() }
+    $('#wlegend').innerHTML = caps.map((c, i) => `<div><i style="background:var(--h${cols[i]})"></i><span>${c}</span></div>`).join('');
+    $('#wL').textContent = cfg.good ? cfg.R.replace(' →','').replace(/^/, '← ') : cfg.L;
+    $('#wR').textContent = cfg.good ? cfg.L.replace('← ','') + ' →' : cfg.R;
+    // TOP5（左の列が「青い側」）
+    const has = W.list.filter(w => w[m] != null).sort((a, b) => a[m] - b[m]);
+    const lo = has.slice(0, 5), hi = has.slice(-5).reverse();
+    const row = (w, i) => `<li><button data-w="${w.iso3}"><span class="r">${i+1}</span><img src="${wFlag(w)}" alt="" loading="lazy"><span class="n">${esc(jaName(w))}</span><span class="v" style="color:${heatText(w[m], m)}">${fmtW(w[m], m)}</span></button></li>`;
+    $('#topLh').textContent = cfg.topL; $('#topRh').textContent = cfg.topR;
+    $('#topL').innerHTML = (cfg.good ? hi : lo).map(row).join('');
+    $('#topR').innerHTML = (cfg.good ? lo : hi).map(row).join('');
+    selectWorld(W.sel);
   }
-  function zoomTo(which){
-    if (which === 'world') return M.svg.transition().duration(600).call(M.zoom.transform, d3.zoomIdentity);
-    const [x0,y0] = M.proj([72,42]), [x1,y1] = M.proj([142,-9]);
-    const k = Math.min(M.W/(x1-x0), M.H/(y1-y0)) * 0.95;
-    M.svg.transition().duration(600).call(M.zoom.transform, d3.zoomIdentity.translate(M.W/2 - k*(x0+x1)/2, (M.yTop + M.H/2) - k*(y0+y1)/2).scale(k));
+
+  function selectWorld(iso3, fallbackName){
+    W.sel = iso3;
+    const w = iso3 && W.by3.get(iso3);
+    W.paths.classed('sel', f => !!w && wOf(f) === w);
+    W.paths.filter('.sel').raise();
+    if (!w){
+      $('#wcard').innerHTML = `<p class="empty">${fallbackName ? esc(fallbackName) + '：' : ''}データがありません</p>`;
+      return;
+    }
+    const m = W.mode, v = w[m];
+    const others = Object.keys(WM).filter(k => k !== m && k !== 'bigmac').map(k => `<span>${WM[k].label} <b>${fmtW(w[k], k)}</b></span>`).join('');
+    const detail = byId(w.iso2) && w.iso2 !== 'JP' ? w.iso2 : null;
+    $('#wcard').innerHTML = `
+      <div class="top"><img src="${wFlag(w)}" alt="">
+        <div><div class="wn">${esc(jaName(w))}</div><span class="mono">${esc(w.en)} · ${esc(REGION_JA[w.region] || w.region)}</span></div>
+        <div class="wv"><span class="mono">${WM[m].label}${m === 'grow' ? '' : '（日本＝1）'}</span><br><span class="num" style="color:${heatText(v, m)}">${v == null ? '—' : m === 'grow' ? fmtW(v, m) : fmtR(v)}</span>${v != null && m !== 'grow' ? '<span class="x">×</span>' : ''}</div></div>
+      <div class="sub">${others}${w.bigmacUsd ? `<span>ビッグマック約 <b>${Math.round(w.bigmacUsd * yenPer('USD')).toLocaleString()}円</b></span>` : ''}<span>${m === 'bigmac' ? W.meta.bigmacDate.slice(0,4) + '年' + (+W.meta.bigmacDate.slice(5,7)) + '月調査' : esc(W.meta.year) + '年（IMF推計）'}</span></div>
+      ${detail ? `<button class="cta" data-open="${detail}">品目ごとの値段を見る<span>DETAIL →</span></button>` : ''}`;
+  }
+
+  const ZOOMS = { asia:[[62,52],[150,-12]], europe:[[-12,64],[42,34]], americas:[[-168,68],[-34,-56]], africa:[[-18,36],[52,-35]] };
+  function zoomWorld(key){
+    if (key === 'world' || !ZOOMS[key]) return W.svg.transition().duration(650).call(W.zoom.transform, d3.zoomIdentity);
+    const [[l0,a0],[l1,a1]] = ZOOMS[key];
+    const pts = [[l0,a0],[l1,a0],[l0,a1],[l1,a1],[(l0+l1)/2,a0],[(l0+l1)/2,a1]].map(q => W.proj(q));
+    const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const k = Math.min(W.Wd / (x1 - x0), W.H / (y1 - y0)) * 0.95;
+    W.svg.transition().duration(650).call(W.zoom.transform,
+      d3.zoomIdentity.translate(W.Wd/2 - k*(x0+x1)/2, (W.yTop + W.H/2) - k*(y0+y1)/2).scale(k));
   }
 
   // ---------- 電卓 ----------
@@ -531,18 +665,17 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
     }catch(e){}
     $('#live').classList.toggle('on', S.rateLive);
     $('#liveTxt').textContent = S.rateLive ? `為替 ${S.rateDate}` : S.rateDate ? `為替 ${S.rateDate}（保存分）` : '為替 目安値';
-    const f = `為替：${S.rateLive ? S.rateDate + ' 自動更新' : '目安値'}<br>値段・給料：${S.data.updated} 時点の目安（概算）<br>旅行1日＝ホテル1泊・食事2.5回・コーヒー・ビール2杯・電車4回・タクシー1回`;
+    const f = `為替：${S.rateLive ? S.rateDate + ' 自動更新' : '目安値'}<br>値段・給料：${S.data.updated} 時点の目安（Numbeo都市別データ・ビッグマック指数・各国の公式料金など）<br>平均月収は主に大都市の手取り<br>旅行1日＝ホテル1泊・食事2.5回・コーヒー・ビール2杯・電車4回・タクシー1回`;
     $('#foot').innerHTML = f; $('#foot2').innerHTML = f;
   }
 
   // ---------- イベント ----------
   function bind(){
     $$('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; $$('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x===b)); renderAll() });
-    $$('[data-view]').forEach(b => b.onclick = () => {
-      S.view = b.dataset.view; $$('[data-view]').forEach(x => x.setAttribute('aria-pressed', x===b));
-      $('#list').hidden = S.view !== 'list'; $('#mapwrap').hidden = S.view !== 'map';
-      if (S.view === 'map') initMap();
-    });
+    $$('[data-wmode]').forEach(b => b.onclick = () => { W.mode = b.dataset.wmode; $$('[data-wmode]').forEach(x => x.setAttribute('aria-pressed', x===b)); if (W.ready) paintWorld() });
+    $('#wzoom').onclick = e => { const b = e.target.closest('[data-wz]'); if (!b || !W.ready) return; $$('[data-wz]').forEach(x => x.classList.toggle('on', x===b)); zoomWorld(b.dataset.wz) };
+    $('.tops').onclick = e => { const b = e.target.closest('[data-w]'); if (b){ selectWorld(b.dataset.w); $('#wcard').scrollIntoView({ behavior:'smooth', block:'center' }) } };
+    $('#wcard').onclick = e => { const b = e.target.closest('[data-open]'); if (b) openSheet(b.dataset.open) };
     $('#list').onclick = e => { const r = e.target.closest('.row'); if (r) openSheet(r.dataset.id) };
     $('#marks').onclick = e => { const r = e.target.closest('.marker'); if (r) openSheet(r.dataset.id) };
     $('#backdrop').onclick = closeSheet;
@@ -559,7 +692,8 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
   }
   function showTab(t){
     $$('[data-tab]').forEach(x => x.setAttribute('aria-selected', x.dataset.tab === t));
-    $('#tab-rank').hidden = t !== 'rank'; $('#tab-calc').hidden = t !== 'calc';
+    $('#tab-rank').hidden = t !== 'rank'; $('#tab-world').hidden = t !== 'world'; $('#tab-calc').hidden = t !== 'calc';
+    if (t === 'world') initWorld();
     window.scrollTo(0,0);
     if (t === 'calc'){ setTimeout(() => $(`[data-cur="${S.calc}"]`)?.scrollIntoView({ inline:'center', block:'nearest' }), 0) }
   }

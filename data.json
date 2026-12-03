@@ -1,219 +1,841 @@
 {
-  "updated": "2026-12",
-  "note": "値段・賃金は公開統計や物価比較サイトの値をもとにした目安（現地通貨）。為替レートは表示時に自動取得し、取得できないときは fallbackRates（1単位あたりの円）を使う。",
-  "items": [
-    { "key": "bigmac",  "label": "ビッグマック",       "icon": "🍔" },
-    { "key": "coke",    "label": "コーラ 500ml（店頭）", "icon": "🥤" },
-    { "key": "latte",   "label": "スタバ ラテ（トール）", "icon": "☕" },
-    { "key": "lunch",   "label": "ランチ 1食（ふつうの店）", "icon": "🍽" },
-    { "key": "beer",    "label": "ビール 1杯（お店）",   "icon": "🍺" },
-    { "key": "transit", "label": "電車・地下鉄 1回",     "icon": "🚇" },
-    { "key": "taxi",    "label": "タクシー初乗り",       "icon": "🚕" },
-    { "key": "hotel",   "label": "ホテル 1泊（中級）",   "icon": "🏨" },
-    { "key": "rent",    "label": "家賃 1LDK（都心・月）", "icon": "🏠" }
-  ],
-  "fallbackRates": {
-    "JPY": 1, "KRW": 0.105, "TWD": 4.7, "CNY": 21, "HKD": 19.3, "THB": 4.5, "VND": 0.0058,
-    "SGD": 115, "MYR": 35, "IDR": 0.0092, "PHP": 2.6, "INR": 1.75, "USD": 150, "AUD": 98,
-    "NZD": 88, "CAD": 108, "MXN": 8.0, "GBP": 195, "EUR": 170, "CHF": 185, "AED": 40.8, "TRY": 3.5
+ "updated": "2026-12",
+ "note": "値段・賃金は2026年の公開データ（物価比較サイトNumbeoの都市別ページ〔2026年11〜12月更新〕、The Economistビッグマック指数〔2026年7月〕、各国の公式料金・最低賃金）をもとにした目安（現地通貨）。平均月収は主に大都市の手取り。為替レートは表示時に自動取得し、取得できないときは fallbackRates（1単位あたりの円）を使う。",
+ "items": [
+  {
+   "key": "bigmac",
+   "label": "ビッグマック",
+   "icon": "🍔"
   },
-  "countries": [
-    {
-      "id": "JP", "name": "日本", "flag": "🇯🇵", "region": "アジア", "city": "東京", "currency": "JPY", "unit": "円",
-      "lon": 139.7, "lat": 35.7,
-      "prices": { "bigmac": 480, "coke": 200, "latte": 490, "lunch": 1100, "beer": 600, "transit": 180, "taxi": 500, "hotel": 14000, "rent": 160000 },
-      "wage": { "minHour": 1121, "avgMonth": 300000 },
-      "tip": "チップは不要。", "tax": "消費税10%（店内飲食）。表示は税込が基本。"
-    },
-    {
-      "id": "KR", "name": "韓国", "flag": "🇰🇷", "region": "アジア", "city": "ソウル", "currency": "KRW", "unit": "ウォン",
-      "lon": 127.0, "lat": 37.5,
-      "prices": { "bigmac": 5500, "coke": 2300, "latte": 5000, "lunch": 11000, "beer": 6000, "transit": 1500, "taxi": 4800, "hotel": 150000, "rent": 1300000 },
-      "wage": { "minHour": 10320, "avgMonth": 3300000 },
-      "tip": "チップは不要。", "tax": "付加価値税10%は値段に込み。"
-    },
-    {
-      "id": "TW", "name": "台湾", "flag": "🇹🇼", "region": "アジア", "city": "台北", "currency": "TWD", "unit": "台湾ドル",
-      "lon": 121.5, "lat": 25.0,
-      "prices": { "bigmac": 80, "coke": 30, "latte": 135, "lunch": 180, "beer": 150, "transit": 25, "taxi": 85, "hotel": 3200, "rent": 28000 },
-      "wage": { "minHour": 196, "avgMonth": 45000 },
-      "tip": "基本不要。レストランは10%のサービス料が付くことがある。", "tax": "営業税5%は値段に込み。"
-    },
-    {
-      "id": "CN", "name": "中国", "flag": "🇨🇳", "region": "アジア", "city": "上海", "currency": "CNY", "unit": "元",
-      "lon": 121.5, "lat": 31.2,
-      "prices": { "bigmac": 25, "coke": 4, "latte": 34, "lunch": 40, "beer": 20, "transit": 4, "taxi": 14, "hotel": 450, "rent": 7500 },
-      "wage": { "minHour": 25, "avgMonth": 9000 },
-      "tip": "チップは不要。", "tax": "増値税は値段に込み。支払いはスマホ決済が中心。"
-    },
-    {
-      "id": "HK", "name": "香港", "flag": "🇭🇰", "region": "アジア", "city": "香港", "currency": "HKD", "unit": "香港ドル",
-      "lon": 114.2, "lat": 22.3,
-      "prices": { "bigmac": 26, "coke": 10, "latte": 43, "lunch": 85, "beer": 70, "transit": 12, "taxi": 29, "hotel": 1300, "rent": 20000 },
-      "wage": { "minHour": 42.1, "avgMonth": 22000 },
-      "tip": "レストランは10%のサービス料込みが多いので、追加は不要。", "tax": "消費税なし。"
-    },
-    {
-      "id": "TH", "name": "タイ", "flag": "🇹🇭", "region": "アジア", "city": "バンコク", "currency": "THB", "unit": "バーツ",
-      "lon": 100.5, "lat": 13.75,
-      "prices": { "bigmac": 135, "coke": 20, "latte": 135, "lunch": 80, "beer": 120, "transit": 35, "taxi": 35, "hotel": 1800, "rent": 25000 },
-      "wage": { "minHour": 50, "avgMonth": 20000 },
-      "tip": "義務ではないが、お釣りの小銭やマッサージで20〜50バーツ程度が一般的。", "tax": "付加価値税7%。高級店は＋サービス料10%（いわゆる++表示）。"
-    },
-    {
-      "id": "VN", "name": "ベトナム", "flag": "🇻🇳", "region": "アジア", "city": "ホーチミン", "currency": "VND", "unit": "ドン",
-      "lon": 106.7, "lat": 10.8,
-      "prices": { "bigmac": 75000, "coke": 12000, "latte": 85000, "lunch": 50000, "beer": 30000, "transit": 7000, "taxi": 12000, "hotel": 900000, "rent": 14000000 },
-      "wage": { "minHour": 25500, "avgMonth": 10000000 },
-      "tip": "基本不要。ホテルやスパでは少額渡すと喜ばれる。", "tax": "付加価値税8〜10%。レストランは別途加算されることも。"
-    },
-    {
-      "id": "KH", "name": "カンボジア", "flag": "🇰🇭", "region": "アジア", "city": "プノンペン", "currency": "USD", "unit": "米ドル",
-      "lon": 104.9, "lat": 11.55,
-      "prices": { "bigmac": null, "coke": 0.75, "latte": 3.5, "lunch": 4, "beer": 1.5, "transit": 0.4, "taxi": 1.5, "hotel": 40, "rent": 600 },
-      "wage": { "minHour": 1.0, "avgMonth": 400 },
-      "tip": "義務ではないが、トゥクトゥクやガイドに1ドル程度渡すことが多い。", "tax": "付加価値税10%。米ドルがそのまま使える（お釣りはリエル混じり）。",
-      "memo": "マクドナルドは未出店。"
-    },
-    {
-      "id": "SG", "name": "シンガポール", "flag": "🇸🇬", "region": "アジア", "city": "シンガポール", "currency": "SGD", "unit": "シンガポールドル",
-      "lon": 103.8, "lat": 1.35,
-      "prices": { "bigmac": 7.2, "coke": 2.2, "latte": 7.3, "lunch": 15, "beer": 13, "transit": 1.8, "taxi": 4.8, "hotel": 280, "rent": 4200 },
-      "wage": { "minHour": null, "avgMonth": 6000 },
-      "tip": "不要。レストランは10%のサービス料込み。", "tax": "GST 9%。レストランは「++」表示（＋サービス料＋税）に注意。",
-      "memo": "国全体の最低賃金はなし。"
-    },
-    {
-      "id": "MY", "name": "マレーシア", "flag": "🇲🇾", "region": "アジア", "city": "クアラルンプール", "currency": "MYR", "unit": "リンギット",
-      "lon": 101.7, "lat": 3.1,
-      "prices": { "bigmac": 13.5, "coke": 3, "latte": 15, "lunch": 15, "beer": 22, "transit": 2.5, "taxi": 6, "hotel": 250, "rent": 2800 },
-      "wage": { "minHour": 8.2, "avgMonth": 5000 },
-      "tip": "不要。レストランは10%のサービス料が付くことがある。", "tax": "サービス税8%。お酒は税金が高め。"
-    },
-    {
-      "id": "ID", "name": "インドネシア", "flag": "🇮🇩", "region": "アジア", "city": "ジャカルタ／バリ", "currency": "IDR", "unit": "ルピア",
-      "lon": 110.0, "lat": -7.0,
-      "prices": { "bigmac": 40000, "coke": 8000, "latte": 52000, "lunch": 40000, "beer": 45000, "transit": 3500, "taxi": 10000, "hotel": 700000, "rent": 9000000 },
-      "wage": { "minHour": 31000, "avgMonth": 7500000 },
-      "tip": "義務ではないが、バリのドライバーやスパでは5〜10%程度が一般的。", "tax": "レストランは税10%＋サービス料5〜10%が加算されることが多い。"
-    },
-    {
-      "id": "PH", "name": "フィリピン", "flag": "🇵🇭", "region": "アジア", "city": "マニラ", "currency": "PHP", "unit": "ペソ",
-      "lon": 121.0, "lat": 14.6,
-      "prices": { "bigmac": 230, "coke": 45, "latte": 190, "lunch": 250, "beer": 100, "transit": 20, "taxi": 45, "hotel": 3500, "rent": 35000 },
-      "wage": { "minHour": 81, "avgMonth": 25000 },
-      "tip": "サービス料がなければ5〜10%程度。", "tax": "付加価値税12%は値段に込み。"
-    },
-    {
-      "id": "IN", "name": "インド", "flag": "🇮🇳", "region": "アジア", "city": "ムンバイ", "currency": "INR", "unit": "ルピー",
-      "lon": 72.9, "lat": 19.1,
-      "prices": { "bigmac": 250, "coke": 40, "latte": 330, "lunch": 300, "beer": 300, "transit": 30, "taxi": 100, "hotel": 4500, "rent": 40000 },
-      "wage": { "minHour": 60, "avgMonth": 40000 },
-      "tip": "レストランは5〜10%程度。", "tax": "GST 5〜18%が加算されることがある。",
-      "memo": "ビッグマックは牛肉なしの「マハラジャマック」の値段。"
-    },
-    {
-      "id": "AU", "name": "オーストラリア", "flag": "🇦🇺", "region": "オセアニア", "city": "シドニー", "currency": "AUD", "unit": "豪ドル",
-      "lon": 151.2, "lat": -33.9,
-      "prices": { "bigmac": 8.0, "coke": 4.5, "latte": 6.5, "lunch": 25, "beer": 12, "transit": 4.6, "taxi": 4.4, "hotel": 250, "rent": 3200 },
-      "wage": { "minHour": 24.95, "avgMonth": 5800 },
-      "tip": "基本不要。", "tax": "GST 10%は値段に込み。日曜・祝日は割増料金の店あり。"
-    },
-    {
-      "id": "NZ", "name": "ニュージーランド", "flag": "🇳🇿", "region": "オセアニア", "city": "オークランド", "currency": "NZD", "unit": "NZドル",
-      "lon": 174.8, "lat": -36.85,
-      "prices": { "bigmac": 8.5, "coke": 4.5, "latte": 7, "lunch": 25, "beer": 12, "transit": 4, "taxi": 4, "hotel": 230, "rent": 2600 },
-      "wage": { "minHour": 23.5, "avgMonth": 4800 },
-      "tip": "基本不要。", "tax": "GST 15%は値段に込み。"
-    },
-    {
-      "id": "US", "name": "アメリカ本土", "flag": "🇺🇸", "region": "アメリカ大陸", "city": "ニューヨークほか", "currency": "USD", "unit": "米ドル",
-      "lon": -74.0, "lat": 40.7,
-      "prices": { "bigmac": 5.8, "coke": 2.5, "latte": 5.5, "lunch": 20, "beer": 8, "transit": 3, "taxi": 3.5, "hotel": 220, "rent": 2400 },
-      "wage": { "minHour": 15, "avgMonth": 4800 },
-      "tip": "レストランは18〜20%が常識。タクシー15%、ホテルの荷物係1〜2ドル。", "tax": "売上税（州で0〜10%前後）は値段に含まれず、レジで加算。",
-      "memo": "最低時給は州により違う（大都市の目安）。"
-    },
-    {
-      "id": "HI", "name": "ハワイ", "flag": "🌺", "region": "アメリカ大陸", "city": "ホノルル", "currency": "USD", "unit": "米ドル",
-      "lon": -157.85, "lat": 21.3,
-      "prices": { "bigmac": 6.6, "coke": 3, "latte": 6, "lunch": 25, "beer": 10, "transit": 3, "taxi": 3.5, "hotel": 380, "rent": 2600 },
-      "wage": { "minHour": 16, "avgMonth": 4300 },
-      "tip": "レストランは18〜20%。ホテルにはリゾート料金が別にかかることが多い。", "tax": "州税約4.7%（オアフ島）が値段に含まれず加算。"
-    },
-    {
-      "id": "CA", "name": "カナダ", "flag": "🇨🇦", "region": "アメリカ大陸", "city": "トロント", "currency": "CAD", "unit": "カナダドル",
-      "lon": -79.4, "lat": 43.7,
-      "prices": { "bigmac": 8.0, "coke": 3, "latte": 6.2, "lunch": 25, "beer": 9, "transit": 3.35, "taxi": 4.4, "hotel": 230, "rent": 2300 },
-      "wage": { "minHour": 17.75, "avgMonth": 4300 },
-      "tip": "レストランは15〜20%。", "tax": "消費税（州で5〜15%）は値段に含まれず加算。"
-    },
-    {
-      "id": "MX", "name": "メキシコ", "flag": "🇲🇽", "region": "アメリカ大陸", "city": "メキシコシティ", "currency": "MXN", "unit": "ペソ",
-      "lon": -99.1, "lat": 19.4,
-      "prices": { "bigmac": 95, "coke": 22, "latte": 80, "lunch": 200, "beer": 60, "transit": 5, "taxi": 30, "hotel": 2000, "rent": 16000 },
-      "wage": { "minHour": 39, "avgMonth": 14000 },
-      "tip": "レストランは10〜15%。", "tax": "付加価値税16%は値段に込み。"
-    },
-    {
-      "id": "GB", "name": "イギリス", "flag": "🇬🇧", "region": "ヨーロッパ", "city": "ロンドン", "currency": "GBP", "unit": "ポンド",
-      "lon": -0.1, "lat": 51.5,
-      "prices": { "bigmac": 4.9, "coke": 1.9, "latte": 4.2, "lunch": 17, "beer": 6.5, "transit": 2.9, "taxi": 4, "hotel": 160, "rent": 1600 },
-      "wage": { "minHour": 12.71, "avgMonth": 2600 },
-      "tip": "レストランは10〜12.5%（サービス料込みなら不要）。パブは不要。", "tax": "付加価値税20%は値段に込み。"
-    },
-    {
-      "id": "FR", "name": "フランス", "flag": "🇫🇷", "region": "ヨーロッパ", "city": "パリ", "currency": "EUR", "unit": "ユーロ",
-      "lon": 2.35, "lat": 48.85,
-      "prices": { "bigmac": 5.6, "coke": 2, "latte": 5.5, "lunch": 18, "beer": 7, "transit": 2.5, "taxi": 4.5, "hotel": 170, "rent": 1300 },
-      "wage": { "minHour": 11.88, "avgMonth": 2400 },
-      "tip": "サービス料込みなので不要。満足したら小銭を置く程度。", "tax": "付加価値税20%は値段に込み。ホテルは宿泊税が別。"
-    },
-    {
-      "id": "DE", "name": "ドイツ", "flag": "🇩🇪", "region": "ヨーロッパ", "city": "ベルリン", "currency": "EUR", "unit": "ユーロ",
-      "lon": 13.4, "lat": 52.5,
-      "prices": { "bigmac": 5.7, "coke": 1.8, "latte": 4.6, "lunch": 15, "beer": 5, "transit": 3.5, "taxi": 4.5, "hotel": 140, "rent": 1150 },
-      "wage": { "minHour": 13.9, "avgMonth": 2700 },
-      "tip": "レストランは5〜10%（端数を切り上げて渡す）。", "tax": "付加価値税19%は値段に込み。"
-    },
-    {
-      "id": "IT", "name": "イタリア", "flag": "🇮🇹", "region": "ヨーロッパ", "city": "ローマ／ミラノ", "currency": "EUR", "unit": "ユーロ",
-      "lon": 12.5, "lat": 41.9,
-      "prices": { "bigmac": 5.3, "coke": 1.7, "latte": 4.9, "lunch": 16, "beer": 6, "transit": 2.2, "taxi": 4, "hotel": 150, "rent": 1000 },
-      "wage": { "minHour": null, "avgMonth": 1800 },
-      "tip": "基本不要。席料（コペルト）が1〜3ユーロ付くことが多い。", "tax": "付加価値税22%は値段に込み。ホテルは宿泊税が別。",
-      "memo": "法定の最低賃金はなし（業界ごとに労使で決める）。"
-    },
-    {
-      "id": "ES", "name": "スペイン", "flag": "🇪🇸", "region": "ヨーロッパ", "city": "マドリード", "currency": "EUR", "unit": "ユーロ",
-      "lon": -3.7, "lat": 40.4,
-      "prices": { "bigmac": 5.3, "coke": 1.6, "latte": 4.5, "lunch": 15, "beer": 3.5, "transit": 1.5, "taxi": 2.6, "hotel": 140, "rent": 1100 },
-      "wage": { "minHour": 8.9, "avgMonth": 1900 },
-      "tip": "基本不要。端数や5%程度を置く人も。", "tax": "付加価値税10〜21%は値段に込み。"
-    },
-    {
-      "id": "CH", "name": "スイス", "flag": "🇨🇭", "region": "ヨーロッパ", "city": "チューリッヒ", "currency": "CHF", "unit": "スイスフラン",
-      "lon": 8.5, "lat": 47.4,
-      "prices": { "bigmac": 7.1, "coke": 2.5, "latte": 6.9, "lunch": 28, "beer": 8, "transit": 3.6, "taxi": 7, "hotel": 230, "rent": 2200 },
-      "wage": { "minHour": null, "avgMonth": 6400 },
-      "tip": "サービス料込みなので不要。端数を切り上げる程度。", "tax": "付加価値税8.1%は値段に込み。",
-      "memo": "国全体の最低賃金はなし（州による）。"
-    },
-    {
-      "id": "AE", "name": "UAE（ドバイ）", "flag": "🇦🇪", "region": "中東", "city": "ドバイ", "currency": "AED", "unit": "ディルハム",
-      "lon": 55.3, "lat": 25.2,
-      "prices": { "bigmac": 21, "coke": 3, "latte": 21, "lunch": 50, "beer": 45, "transit": 4, "taxi": 12, "hotel": 600, "rent": 8500 },
-      "wage": { "minHour": null, "avgMonth": 15000 },
-      "tip": "レストランは10〜15%が目安。", "tax": "付加価値税5%。ホテルは観光税が別。お酒は高め。",
-      "memo": "国全体の最低賃金はなし。"
-    },
-    {
-      "id": "TR", "name": "トルコ", "flag": "🇹🇷", "region": "中東", "city": "イスタンブール", "currency": "TRY", "unit": "リラ",
-      "lon": 29.0, "lat": 41.0,
-      "prices": { "bigmac": 300, "coke": 45, "latte": 180, "lunch": 450, "beer": 200, "transit": 30, "taxi": 60, "hotel": 4500, "rent": 35000 },
-      "wage": { "minHour": 125, "avgMonth": 45000 },
-      "tip": "レストランは5〜10%。", "tax": "付加価値税は値段に込み。",
-      "memo": "物価上昇が激しく、リラ建ての値段はすぐ古くなるので注意。"
-    }
-  ]
+  {
+   "key": "coke",
+   "label": "コーラ 500ml（店頭）",
+   "icon": "🥤"
+  },
+  {
+   "key": "latte",
+   "label": "スタバ ラテ（トール）",
+   "icon": "☕"
+  },
+  {
+   "key": "lunch",
+   "label": "ランチ 1食（ふつうの店）",
+   "icon": "🍽"
+  },
+  {
+   "key": "beer",
+   "label": "ビール 1杯（お店）",
+   "icon": "🍺"
+  },
+  {
+   "key": "transit",
+   "label": "電車・地下鉄 1回",
+   "icon": "🚇"
+  },
+  {
+   "key": "taxi",
+   "label": "タクシー初乗り",
+   "icon": "🚕"
+  },
+  {
+   "key": "hotel",
+   "label": "ホテル 1泊（中級）",
+   "icon": "🏨"
+  },
+  {
+   "key": "rent",
+   "label": "家賃 1LDK（都心・月）",
+   "icon": "🏠"
+  }
+ ],
+ "fallbackRates": {
+  "JPY": 1,
+  "KRW": 0.105,
+  "TWD": 4.7,
+  "CNY": 21,
+  "HKD": 19.3,
+  "THB": 4.5,
+  "VND": 0.0058,
+  "SGD": 115,
+  "MYR": 35,
+  "IDR": 0.0092,
+  "PHP": 2.6,
+  "INR": 1.75,
+  "USD": 150,
+  "AUD": 98,
+  "NZD": 88,
+  "CAD": 108,
+  "MXN": 8.0,
+  "GBP": 195,
+  "EUR": 170,
+  "CHF": 185,
+  "AED": 40.8,
+  "TRY": 3.5
+ },
+ "countries": [
+  {
+   "id": "JP",
+   "name": "日本",
+   "flag": "🇯🇵",
+   "region": "アジア",
+   "city": "東京",
+   "currency": "JPY",
+   "unit": "円",
+   "lon": 139.7,
+   "lat": 35.7,
+   "prices": {
+    "bigmac": 500,
+    "coke": 200,
+    "latte": 525,
+    "lunch": 1200,
+    "beer": 600,
+    "transit": 180,
+    "taxi": 500,
+    "hotel": 14000,
+    "rent": 207211
+   },
+   "wage": {
+    "minHour": 1280,
+    "avgMonth": 300000
+   },
+   "tip": "チップは不要。",
+   "tax": "消費税10%（店内飲食）。表示は税込が基本。"
+  },
+  {
+   "id": "KR",
+   "name": "韓国",
+   "flag": "🇰🇷",
+   "region": "アジア",
+   "city": "ソウル",
+   "currency": "KRW",
+   "unit": "ウォン",
+   "lon": 127.0,
+   "lat": 37.5,
+   "prices": {
+    "bigmac": 5700,
+    "coke": 2300,
+    "latte": 5200,
+    "lunch": 12000,
+    "beer": 5000,
+    "transit": 1550,
+    "taxi": 4800,
+    "hotel": 150000,
+    "rent": 1300000
+   },
+   "wage": {
+    "minHour": 10320,
+    "avgMonth": 4498770
+   },
+   "tip": "チップは不要。",
+   "tax": "付加価値税10%は値段に込み。"
+  },
+  {
+   "id": "TW",
+   "name": "台湾",
+   "flag": "🇹🇼",
+   "region": "アジア",
+   "city": "台北",
+   "currency": "TWD",
+   "unit": "台湾ドル",
+   "lon": 121.5,
+   "lat": 25.0,
+   "prices": {
+    "bigmac": 80,
+    "coke": 35,
+    "latte": 125,
+    "lunch": 150,
+    "beer": 95,
+    "transit": 20,
+    "taxi": 85,
+    "hotel": 3200,
+    "rent": 32286
+   },
+   "wage": {
+    "minHour": 196,
+    "avgMonth": 65567
+   },
+   "tip": "基本不要。レストランは10%のサービス料が付くことがある。",
+   "tax": "営業税5%は値段に込み。"
+  },
+  {
+   "id": "CN",
+   "name": "中国",
+   "flag": "🇨🇳",
+   "region": "アジア",
+   "city": "上海",
+   "currency": "CNY",
+   "unit": "元",
+   "lon": 121.5,
+   "lat": 31.2,
+   "prices": {
+    "bigmac": 26.5,
+    "coke": 4,
+    "latte": 30,
+    "lunch": 30,
+    "beer": 8,
+    "transit": 3,
+    "taxi": 14,
+    "hotel": 450,
+    "rent": 7500
+   },
+   "wage": {
+    "minHour": 25,
+    "avgMonth": 11515
+   },
+   "tip": "チップは不要。",
+   "tax": "増値税は値段に込み。支払いはスマホ決済が中心。"
+  },
+  {
+   "id": "HK",
+   "name": "香港",
+   "flag": "🇭🇰",
+   "region": "アジア",
+   "city": "香港",
+   "currency": "HKD",
+   "unit": "香港ドル",
+   "lon": 114.2,
+   "lat": 22.3,
+   "prices": {
+    "bigmac": 25.5,
+    "coke": 10,
+    "latte": 39,
+    "lunch": 60,
+    "beer": 52.5,
+    "transit": 10,
+    "taxi": 29,
+    "hotel": 1300,
+    "rent": 20000
+   },
+   "wage": {
+    "minHour": 43.1,
+    "avgMonth": 25228
+   },
+   "tip": "レストランは10%のサービス料込みが多いので、追加は不要。",
+   "tax": "消費税なし。"
+  },
+  {
+   "id": "TH",
+   "name": "タイ",
+   "flag": "🇹🇭",
+   "region": "アジア",
+   "city": "バンコク",
+   "currency": "THB",
+   "unit": "バーツ",
+   "lon": 100.5,
+   "lat": 13.75,
+   "prices": {
+    "bigmac": 135,
+    "coke": 20,
+    "latte": 130,
+    "lunch": 100,
+    "beer": 100,
+    "transit": 39,
+    "taxi": 35,
+    "hotel": 1800,
+    "rent": 25000
+   },
+   "wage": {
+    "minHour": 50,
+    "avgMonth": 20000
+   },
+   "tip": "義務ではないが、お釣りの小銭やマッサージで20〜50バーツ程度が一般的。",
+   "tax": "付加価値税7%。高級店は＋サービス料10%（いわゆる++表示）。"
+  },
+  {
+   "id": "VN",
+   "name": "ベトナム",
+   "flag": "🇻🇳",
+   "region": "アジア",
+   "city": "ホーチミン",
+   "currency": "VND",
+   "unit": "ドン",
+   "lon": 106.7,
+   "lat": 10.8,
+   "prices": {
+    "bigmac": 76000,
+    "coke": 12000,
+    "latte": 75000,
+    "lunch": 50000,
+    "beer": 30000,
+    "transit": 7000,
+    "taxi": 12000,
+    "hotel": 900000,
+    "rent": 18215008
+   },
+   "wage": {
+    "minHour": 25500,
+    "avgMonth": 12414227
+   },
+   "tip": "基本不要。ホテルやスパでは少額渡すと喜ばれる。",
+   "tax": "付加価値税は2026年末まで8%（一部10%）。レストランは別途加算されることも。"
+  },
+  {
+   "id": "KH",
+   "name": "カンボジア",
+   "flag": "🇰🇭",
+   "region": "アジア",
+   "city": "プノンペン",
+   "currency": "USD",
+   "unit": "米ドル",
+   "lon": 104.9,
+   "lat": 11.55,
+   "prices": {
+    "bigmac": null,
+    "coke": 0.75,
+    "latte": 3.5,
+    "lunch": 5,
+    "beer": 1.0,
+    "transit": 0.4,
+    "taxi": 1.1,
+    "hotel": 40,
+    "rent": 600
+   },
+   "wage": {
+    "minHour": 1.01,
+    "avgMonth": 293
+   },
+   "tip": "義務ではないが、トゥクトゥクやガイドに1ドル程度渡すことが多い。",
+   "tax": "付加価値税10%。米ドルがそのまま使える（お釣りはリエル混じり）。",
+   "memo": "マクドナルドは未出店。"
+  },
+  {
+   "id": "SG",
+   "name": "シンガポール",
+   "flag": "🇸🇬",
+   "region": "アジア",
+   "city": "シンガポール",
+   "currency": "SGD",
+   "unit": "シンガポールドル",
+   "lon": 103.8,
+   "lat": 1.35,
+   "prices": {
+    "bigmac": 7.45,
+    "coke": 2.8,
+    "latte": 6.5,
+    "lunch": 15,
+    "beer": 13,
+    "transit": 1.28,
+    "taxi": 4.8,
+    "hotel": 175,
+    "rent": 4200
+   },
+   "wage": {
+    "minHour": null,
+    "avgMonth": 6000
+   },
+   "tip": "不要。レストランは10%のサービス料込み。",
+   "tax": "GST 9%。レストランは「++」表示（＋サービス料＋税）に注意。",
+   "memo": "国全体の最低賃金はなし。電車運賃は2026年12月26日から値上げ予定。"
+  },
+  {
+   "id": "MY",
+   "name": "マレーシア",
+   "flag": "🇲🇾",
+   "region": "アジア",
+   "city": "クアラルンプール",
+   "currency": "MYR",
+   "unit": "リンギット",
+   "lon": 101.7,
+   "lat": 3.1,
+   "prices": {
+    "bigmac": 14.55,
+    "coke": 3,
+    "latte": 15,
+    "lunch": 19,
+    "beer": 22,
+    "transit": 2,
+    "taxi": 3,
+    "hotel": 175,
+    "rent": 2800
+   },
+   "wage": {
+    "minHour": 8.2,
+    "avgMonth": 5000
+   },
+   "tip": "不要。レストランは10%のサービス料が付くことがある。",
+   "tax": "サービス税6〜8%（飲食は6%）。お酒は税金が高め。"
+  },
+  {
+   "id": "ID",
+   "name": "インドネシア",
+   "flag": "🇮🇩",
+   "region": "アジア",
+   "city": "ジャカルタ／バリ",
+   "currency": "IDR",
+   "unit": "ルピア",
+   "lon": 110.0,
+   "lat": -7.0,
+   "prices": {
+    "bigmac": 43000,
+    "coke": 8000,
+    "latte": 52000,
+    "lunch": 50000,
+    "beer": 45000,
+    "transit": 3500,
+    "taxi": 10000,
+    "hotel": 700000,
+    "rent": 6397647
+   },
+   "wage": {
+    "minHour": 33121,
+    "avgMonth": 7500000
+   },
+   "tip": "義務ではないが、バリのドライバーやスパでは5〜10%程度が一般的。",
+   "tax": "レストランは税10%＋サービス料5〜10%が加算されることが多い。"
+  },
+  {
+   "id": "PH",
+   "name": "フィリピン",
+   "flag": "🇵🇭",
+   "region": "アジア",
+   "city": "マニラ",
+   "currency": "PHP",
+   "unit": "ペソ",
+   "lon": 121.0,
+   "lat": 14.6,
+   "prices": {
+    "bigmac": 169,
+    "coke": 45,
+    "latte": 175,
+    "lunch": 350,
+    "beer": 77.5,
+    "transit": 20,
+    "taxi": 45,
+    "hotel": 3500,
+    "rent": 35000
+   },
+   "wage": {
+    "minHour": 94.4,
+    "avgMonth": 31515
+   },
+   "tip": "サービス料がなければ5〜10%程度。",
+   "tax": "付加価値税12%は値段に込み。"
+  },
+  {
+   "id": "IN",
+   "name": "インド",
+   "flag": "🇮🇳",
+   "region": "アジア",
+   "city": "ムンバイ",
+   "currency": "INR",
+   "unit": "ルピー",
+   "lon": 72.9,
+   "lat": 19.1,
+   "prices": {
+    "bigmac": 236.25,
+    "coke": 40,
+    "latte": 330,
+    "lunch": 500,
+    "beer": 300,
+    "transit": 10,
+    "taxi": 33,
+    "hotel": 5900,
+    "rent": 56840
+   },
+   "wage": {
+    "minHour": 72,
+    "avgMonth": 40000
+   },
+   "tip": "レストランは5〜10%程度。",
+   "tax": "レストランはGST 5%が加算されることが多い。",
+   "memo": "ビッグマックは牛肉なしの「マハラジャマック」の値段。"
+  },
+  {
+   "id": "AU",
+   "name": "オーストラリア",
+   "flag": "🇦🇺",
+   "region": "オセアニア",
+   "city": "シドニー",
+   "currency": "AUD",
+   "unit": "豪ドル",
+   "lon": 151.2,
+   "lat": -33.9,
+   "prices": {
+    "bigmac": 8.5,
+    "coke": 4.5,
+    "latte": 6.5,
+    "lunch": 25,
+    "beer": 12,
+    "transit": 4.6,
+    "taxi": 5.17,
+    "hotel": 250,
+    "rent": 3743
+   },
+   "wage": {
+    "minHour": 26.44,
+    "avgMonth": 5800
+   },
+   "tip": "基本不要。",
+   "tax": "GST 10%は値段に込み。日曜・祝日は割増料金の店あり。"
+  },
+  {
+   "id": "NZ",
+   "name": "ニュージーランド",
+   "flag": "🇳🇿",
+   "region": "オセアニア",
+   "city": "オークランド",
+   "currency": "NZD",
+   "unit": "NZドル",
+   "lon": 174.8,
+   "lat": -36.85,
+   "prices": {
+    "bigmac": 8.8,
+    "coke": 4.5,
+    "latte": 7,
+    "lunch": 25,
+    "beer": 12,
+    "transit": 2.8,
+    "taxi": 4,
+    "hotel": 230,
+    "rent": 2176
+   },
+   "wage": {
+    "minHour": 23.95,
+    "avgMonth": 4800
+   },
+   "tip": "基本不要。",
+   "tax": "GST 15%は値段に込み。"
+  },
+  {
+   "id": "US",
+   "name": "アメリカ本土",
+   "flag": "🇺🇸",
+   "region": "アメリカ大陸",
+   "city": "ニューヨークほか",
+   "currency": "USD",
+   "unit": "米ドル",
+   "lon": -74.0,
+   "lat": 40.7,
+   "prices": {
+    "bigmac": 6.22,
+    "coke": 2.5,
+    "latte": 5.5,
+    "lunch": 30,
+    "beer": 8,
+    "transit": 3,
+    "taxi": 3.0,
+    "hotel": 275,
+    "rent": 4299
+   },
+   "wage": {
+    "minHour": 17,
+    "avgMonth": 4800
+   },
+   "tip": "レストランは18〜20%が常識。タクシー15%、ホテルの荷物係1〜2ドル。",
+   "tax": "売上税（州で0〜10%前後）は値段に含まれず、レジで加算。",
+   "memo": "最低時給は州により違う（大都市の目安）。"
+  },
+  {
+   "id": "HI",
+   "name": "ハワイ",
+   "flag": "🌺",
+   "region": "アメリカ大陸",
+   "city": "ホノルル",
+   "currency": "USD",
+   "unit": "米ドル",
+   "lon": -157.85,
+   "lat": 21.3,
+   "prices": {
+    "bigmac": 6.6,
+    "coke": 3,
+    "latte": 6,
+    "lunch": 28,
+    "beer": 11,
+    "transit": 3.25,
+    "taxi": 4.4,
+    "hotel": 380,
+    "rent": 2600
+   },
+   "wage": {
+    "minHour": 16,
+    "avgMonth": 4300
+   },
+   "tip": "レストランは18〜20%。ホテルにはリゾート料金が別にかかることが多い。",
+   "tax": "州税約4.7%（オアフ島）が値段に含まれず加算。"
+  },
+  {
+   "id": "CA",
+   "name": "カナダ",
+   "flag": "🇨🇦",
+   "region": "アメリカ大陸",
+   "city": "トロント",
+   "currency": "CAD",
+   "unit": "カナダドル",
+   "lon": -79.4,
+   "lat": 43.7,
+   "prices": {
+    "bigmac": 8.17,
+    "coke": 3,
+    "latte": 5.2,
+    "lunch": 25,
+    "beer": 9,
+    "transit": 3.35,
+    "taxi": 4.4,
+    "hotel": 230,
+    "rent": 2300
+   },
+   "wage": {
+    "minHour": 17.95,
+    "avgMonth": 5076
+   },
+   "tip": "レストランは15〜20%。",
+   "tax": "消費税（州で5〜15%）は値段に含まれず加算。"
+  },
+  {
+   "id": "MX",
+   "name": "メキシコ",
+   "flag": "🇲🇽",
+   "region": "アメリカ大陸",
+   "city": "メキシコシティ",
+   "currency": "MXN",
+   "unit": "ペソ",
+   "lon": -99.1,
+   "lat": 19.4,
+   "prices": {
+    "bigmac": 109,
+    "coke": 22,
+    "latte": 57,
+    "lunch": 200,
+    "beer": 60,
+    "transit": 5,
+    "taxi": 8.74,
+    "hotel": 2000,
+    "rent": 20818
+   },
+   "wage": {
+    "minHour": 39,
+    "avgMonth": 21012
+   },
+   "tip": "レストランは10〜15%。",
+   "tax": "付加価値税16%は値段に込み。"
+  },
+  {
+   "id": "GB",
+   "name": "イギリス",
+   "flag": "🇬🇧",
+   "region": "ヨーロッパ",
+   "city": "ロンドン",
+   "currency": "GBP",
+   "unit": "ポンド",
+   "lon": -0.1,
+   "lat": 51.5,
+   "prices": {
+    "bigmac": 5.49,
+    "coke": 1.9,
+    "latte": 4.2,
+    "lunch": 20,
+    "beer": 6.5,
+    "transit": 3.1,
+    "taxi": 4.4,
+    "hotel": 160,
+    "rent": 2229
+   },
+   "wage": {
+    "minHour": 12.71,
+    "avgMonth": 3987
+   },
+   "tip": "レストランは10〜12.5%（サービス料込みなら不要）。パブは不要。",
+   "tax": "付加価値税20%は値段に込み。"
+  },
+  {
+   "id": "FR",
+   "name": "フランス",
+   "flag": "🇫🇷",
+   "region": "ヨーロッパ",
+   "city": "パリ",
+   "currency": "EUR",
+   "unit": "ユーロ",
+   "lon": 2.35,
+   "lat": 48.85,
+   "prices": {
+    "bigmac": 5.6,
+    "coke": 2,
+    "latte": 5.2,
+    "lunch": 18,
+    "beer": 7,
+    "transit": 2.55,
+    "taxi": 4.5,
+    "hotel": 170,
+    "rent": 1444
+   },
+   "wage": {
+    "minHour": 12.31,
+    "avgMonth": 3382
+   },
+   "tip": "サービス料込みなので不要。満足したら小銭を置く程度。",
+   "tax": "付加価値税20%は値段に込み。ホテルは宿泊税が別。"
+  },
+  {
+   "id": "DE",
+   "name": "ドイツ",
+   "flag": "🇩🇪",
+   "region": "ヨーロッパ",
+   "city": "ベルリン",
+   "currency": "EUR",
+   "unit": "ユーロ",
+   "lon": 13.4,
+   "lat": 52.5,
+   "prices": {
+    "bigmac": 6.99,
+    "coke": 1.8,
+    "latte": 4.6,
+    "lunch": 15,
+    "beer": 5,
+    "transit": 4.0,
+    "taxi": 4.5,
+    "hotel": 140,
+    "rent": 1314
+   },
+   "wage": {
+    "minHour": 13.9,
+    "avgMonth": 3226
+   },
+   "tip": "レストランは5〜10%（端数を切り上げて渡す）。",
+   "tax": "付加価値税は値段に込み（2026年から店内の料理・ホテルは7%、飲み物は19%）。ベルリンは宿泊税が別。"
+  },
+  {
+   "id": "IT",
+   "name": "イタリア",
+   "flag": "🇮🇹",
+   "region": "ヨーロッパ",
+   "city": "ローマ／ミラノ",
+   "currency": "EUR",
+   "unit": "ユーロ",
+   "lon": 12.5,
+   "lat": 41.9,
+   "prices": {
+    "bigmac": 6.56,
+    "coke": 1.7,
+    "latte": 2.8,
+    "lunch": 18,
+    "beer": 5.5,
+    "transit": 1.5,
+    "taxi": 3.5,
+    "hotel": 150,
+    "rent": 1213
+   },
+   "wage": {
+    "minHour": null,
+    "avgMonth": 1859
+   },
+   "tip": "基本不要。席料（コペルト）が1〜3ユーロ付くことが多い。",
+   "tax": "付加価値税22%は値段に込み。ホテルは宿泊税が別。",
+   "memo": "法定の最低賃金はなし（業界ごとに労使で決める）。"
+  },
+  {
+   "id": "ES",
+   "name": "スペイン",
+   "flag": "🇪🇸",
+   "region": "ヨーロッパ",
+   "city": "マドリード",
+   "currency": "EUR",
+   "unit": "ユーロ",
+   "lon": -3.7,
+   "lat": 40.4,
+   "prices": {
+    "bigmac": 5.9,
+    "coke": 1.6,
+    "latte": 4.5,
+    "lunch": 15,
+    "beer": 4,
+    "transit": 1.5,
+    "taxi": 2.6,
+    "hotel": 140,
+    "rent": 1477
+   },
+   "wage": {
+    "minHour": 9.36,
+    "avgMonth": 2277
+   },
+   "tip": "基本不要。端数や5%程度を置く人も。",
+   "tax": "付加価値税10〜21%は値段に込み。"
+  },
+  {
+   "id": "CH",
+   "name": "スイス",
+   "flag": "🇨🇭",
+   "region": "ヨーロッパ",
+   "city": "チューリッヒ",
+   "currency": "CHF",
+   "unit": "スイスフラン",
+   "lon": 8.5,
+   "lat": 47.4,
+   "prices": {
+    "bigmac": 7.3,
+    "coke": 2.5,
+    "latte": 6.9,
+    "lunch": 30,
+    "beer": 8,
+    "transit": 4.7,
+    "taxi": 7,
+    "hotel": 230,
+    "rent": 2452
+   },
+   "wage": {
+    "minHour": null,
+    "avgMonth": 7131
+   },
+   "tip": "サービス料込みなので不要。端数を切り上げる程度。",
+   "tax": "付加価値税8.1%は値段に込み。",
+   "memo": "国全体の最低賃金はなし（州・市による）。チューリッヒ市は2027年から時給23.90フラン。"
+  },
+  {
+   "id": "AE",
+   "name": "UAE（ドバイ）",
+   "flag": "🇦🇪",
+   "region": "中東",
+   "city": "ドバイ",
+   "currency": "AED",
+   "unit": "ディルハム",
+   "lon": 55.3,
+   "lat": 25.2,
+   "prices": {
+    "bigmac": 19,
+    "coke": 3,
+    "latte": 21,
+    "lunch": 50,
+    "beer": 50,
+    "transit": 4,
+    "taxi": 5,
+    "hotel": 600,
+    "rent": 8500
+   },
+   "wage": {
+    "minHour": null,
+    "avgMonth": 15000
+   },
+   "tip": "レストランは10〜15%が目安。",
+   "tax": "付加価値税5%。ホテルは観光税が別。お酒は高め。",
+   "memo": "国全体の最低賃金はなし。タクシーは初乗り5ディルハムだが、最低料金は12ディルハム。"
+  },
+  {
+   "id": "TR",
+   "name": "トルコ",
+   "flag": "🇹🇷",
+   "region": "中東",
+   "city": "イスタンブール",
+   "currency": "TRY",
+   "unit": "リラ",
+   "lon": 29.0,
+   "lat": 41.0,
+   "prices": {
+    "bigmac": 325,
+    "coke": 55,
+    "latte": 175,
+    "lunch": 600,
+    "beer": 225,
+    "transit": 46.2,
+    "taxi": 71.94,
+    "hotel": 4500,
+    "rent": 51513
+   },
+   "wage": {
+    "minHour": 125,
+    "avgMonth": 59029
+   },
+   "tip": "レストランは5〜10%。",
+   "tax": "付加価値税は値段に込み。",
+   "memo": "物価上昇が激しく、リラ建ての値段はすぐ古くなるので注意。"
+  }
+ ]
 }
