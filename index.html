@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>世界の物価ものさし</title>
+<meta name="description" content="27か国・地域の物価を「円でいくら？」「日本の何倍？」でひと目で比較。旅行でお得な国ランキング、現地価格→円の電卓、チップ・税金の目安つき。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="世界の物価ものさし">
+<meta property="og:description" content="旅行でお得な国はどこ？27か国・地域の物価を「日本の何倍か」でひと目で比較。">
+<meta property="og:url" content="https://world-price.netlify.app/">
+<meta property="og:image" content="https://world-price.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="世界の物価ものさし">
+<meta name="twitter:description" content="旅行でお得な国はどこ？27か国・地域の物価を「日本の何倍か」でひと目で比較。">
+<meta name="twitter:image" content="https://world-price.netlify.app/og.png">
+<meta name="theme-color" content="#f1ece2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23191714'/><path d='M6 22h20M9 22v-5M13 22v-3M16 22v-7M19 22v-3M23 22v-5' stroke='%23f1ece2' stroke-width='2' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f1ece2; --paper2:#e8e1d3; --card:#f7f3ec; --ink:#191714; --ink2:#4a453d; --muted:#857d70; --rule:#d3cab8;
+  --cheap:#2850b8; --mid:#9b9384; --pricey:#d8452c; --stamp:#d8452c; --land:#e2dacb;
+  --serif:"Fraunces","Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#15140f; --paper2:#1f1d17; --card:#1b1a14; --ink:#efe9dc; --ink2:#c9c1b1; --muted:#8c8576; --rule:#34302a;
+    --cheap:#7d9cf0; --mid:#7f786b; --pricey:#f0735a; --stamp:#f0735a; --land:#3a362e;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15140f; --paper2:#1f1d17; --card:#1b1a14; --ink:#efe9dc; --ink2:#c9c1b1; --muted:#8c8576; --rule:#34302a;
+  --cheap:#7d9cf0; --mid:#7f786b; --pricey:#f0735a; --stamp:#f0735a; --land:#3a362e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.55;
+  padding-bottom:calc(64px + env(safe-area-inset-bottom));font-feature-settings:"palt"}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.num{font-family:var(--serif);font-weight:350;font-variant-numeric:lining-nums;letter-spacing:-.02em;font-optical-sizing:auto}
+
+/* masthead */
+.mast{display:flex;justify-content:space-between;align-items:center;padding:18px 0 14px;border-bottom:1px solid var(--ink)}
+.live{display:inline-flex;align-items:center;gap:6px}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.live.on i{background:#2f9e5b;box-shadow:0 0 0 3px color-mix(in srgb,#2f9e5b 20%,transparent)}
+.title{padding:22px 0 6px}
+.title h1{font-size:34px;line-height:1.15;margin:0;font-weight:700;letter-spacing:.02em}
+.title h1 em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.12em;letter-spacing:0}
+.title p{margin:8px 0 0;color:var(--ink2);font-size:14px}
+
+/* mode tabs */
+.modes{display:flex;gap:22px;margin:22px 0 0;border-bottom:1px solid var(--rule)}
+.modes button{border:0;background:none;padding:0 0 10px;font-size:15px;color:var(--muted);font-weight:500;position:relative}
+.modes button[aria-pressed="true"]{color:var(--ink);font-weight:700}
+.modes button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+.modes .hint{margin-left:auto;align-self:center;padding-bottom:10px}
+
+/* ruler */
+.ruler{position:relative;margin:22px -20px 0;user-select:none;overflow-x:auto;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+.ruler::-webkit-scrollbar{display:none}
+.track{position:relative;padding:0 28px}
+.track .inner{position:relative}
+.ruler .marks{position:relative}
+.marker{position:absolute;width:24px;height:24px;margin-left:-12px;border:0;padding:0;background:none;border-radius:50%;transition:transform .15s}
+.marker img{width:24px;height:24px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ring,var(--rule))}
+.marker:hover,.marker:focus-visible{transform:translateY(-3px) scale(1.12);z-index:2;outline:none}
+.marker .tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--paper);
+  font-size:11px;padding:3px 7px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .15s}
+.marker:hover .tip,.marker:focus-visible .tip{opacity:1}
+.stick{position:absolute;bottom:0;width:1px;background:var(--rule);margin-left:-.5px}
+.scale{position:relative;height:44px;border-top:1.5px solid var(--ink)}
+.tick{position:absolute;top:0;width:1px;background:var(--ink);margin-left:-.5px}
+.tick.minor{height:6px;opacity:.55}
+.tick.major{height:11px}
+.tick.base{height:16px;width:2px;margin-left:-1px;background:var(--stamp)}
+.tlabel{position:absolute;top:15px;transform:translateX(-50%);font-family:var(--mono);font-size:10px;color:var(--muted)}
+.tlabel.base{color:var(--stamp);font-weight:500;top:19px}
+.ends{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.ends .swipe{font-size:9.5px;opacity:.8}
+.mlabel{position:absolute;transform:translateX(-50%);font-family:var(--mono);font-size:9.5px;color:var(--ink2);white-space:nowrap;pointer-events:none}
+
+/* section head */
+.shead{display:flex;justify-content:space-between;align-items:end;margin:30px 0 0;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.views{display:flex;gap:14px}
+.views button{border:0;background:none;padding:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted)}
+.views button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+
+/* list */
+.list{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:34px 30px 1fr auto;align-items:center;gap:12px;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left;position:relative}
+.row:hover .nm{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.rk{font-family:var(--serif);font-size:24px;color:var(--muted);text-align:right;line-height:1}
+.fl{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--rule)}
+.nm{font-weight:700;font-size:16px;line-height:1.3}
+.en{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);font-weight:400;margin-top:2px;text-transform:uppercase}
+.val{text-align:right;line-height:1}
+.val .num{font-size:32px}
+.val .x{font-family:var(--serif);font-size:18px;margin-left:1px}
+.val small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:5px;letter-spacing:.02em}
+.row.jp{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--stamp) 6%,transparent),transparent)}
+.stampmark{display:inline-block;font-size:10px;font-weight:700;color:var(--stamp);border:1.5px solid var(--stamp);border-radius:3px;padding:0 4px;margin-left:6px;transform:rotate(-4deg);vertical-align:2px;line-height:1.5}
+
+/* map */
+.mapbox{position:relative;margin-top:14px;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--card)}
+.mapbox svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+.mapbox .land{fill:var(--land)}
+.mapbox .grat{fill:none;stroke:var(--rule);stroke-width:.6;stroke-dasharray:2 3}
+.mapbox circle{stroke:var(--paper);cursor:pointer}
+.maplabel{fill:var(--ink);paint-order:stroke;stroke:var(--card);pointer-events:none;font-family:var(--sans);font-weight:700}
+.mapbtns{position:absolute;top:10px;left:10px;display:flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--card)}
+.mapbtns button{border:0;background:none;padding:4px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em}
+.mapbtns button+button{border-left:1px solid var(--ink)}
+.mapbtns button.on{background:var(--ink);color:var(--paper)}
+.maploading{padding:70px 0;text-align:center}
+.legend{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--rule)}
+.legend .grad{flex:1;height:3px;background:linear-gradient(90deg,var(--cheap),var(--mid),var(--pricey))}
+
+.foot{margin:28px 0 8px;padding-top:12px;border-top:1px solid var(--rule);line-height:1.9}
+
+/* sheet (ticket) */
+.backdrop{position:fixed;inset:0;background:rgba(20,18,14,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20;backdrop-filter:blur(2px)}
+.backdrop.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:600px;margin:0 auto;max-height:92vh;overflow:auto;background:var(--card);
+  border-radius:14px 14px 0 0;transform:translateY(102%);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:21;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.sheet.on{transform:none}
+.sheet .in{padding:0 22px}
+.grip{width:36px;height:4px;border-radius:2px;background:var(--rule);margin:10px auto 0}
+.tk-top{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0}
+.close{border:1px solid var(--rule);background:none;border-radius:50%;width:32px;height:32px;font-size:16px;line-height:1;color:var(--ink2)}
+.tk-name{display:flex;align-items:center;gap:14px;margin:14px 0 0}
+.tk-name img{width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--rule)}
+.tk-name h2{margin:0;font-size:24px;line-height:1.2}
+.tk-name .en2{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink2)}
+.tk-stats{display:grid;grid-template-columns:1fr 1fr;margin-top:20px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.tk-stats>div{padding:12px 0 14px}
+.tk-stats>div+div{border-left:1px solid var(--rule);padding-left:16px}
+.tk-stats .num{font-size:40px;line-height:1.05;display:block;margin-top:4px}
+.tk-stats .cmp{font-family:var(--mono);font-size:11px}
+.perf{position:relative;height:28px;margin:6px -22px}
+.perf::before{content:"";position:absolute;left:22px;right:22px;top:50%;border-top:1.5px dashed var(--rule)}
+.perf::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0 50%,var(--paper) 10px,transparent 10.5px),radial-gradient(circle at 100% 50%,var(--paper) 10px,transparent 10.5px)}
+.quote{font-size:18px;font-weight:700;line-height:1.5;margin:4px 0 0;color:var(--ink)}
+.quote b{font-family:var(--serif);font-weight:400;font-style:italic;font-size:34px;color:var(--stamp);margin:0 2px;vertical-align:-3px}
+.quote small{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:6px}
+.rc-h{display:flex;justify-content:space-between;margin:26px 0 6px}
+.rc{list-style:none;margin:0;padding:0}
+.rc li{display:grid;grid-template-columns:1fr auto 58px;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px dotted var(--rule)}
+.rc li{align-items:center}
+.rc .lb{font-size:14px;min-width:0;line-height:1.35}
+.rc .loc{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap;margin-top:1px}
+.rc .yen{font-family:var(--mono);font-size:14px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.rc .rt{font-family:var(--mono);font-size:12px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.notes{display:grid;gap:14px;margin-top:4px}
+.note{display:grid;grid-template-columns:44px 1fr;gap:10px;font-size:14px;line-height:1.65}
+.note .mono{padding-top:3px}
+.memo{font-size:12px;color:var(--muted);margin-top:14px}
+.cta{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:24px;border:0;background:var(--ink);color:var(--paper);border-radius:6px;padding:15px 18px;font-weight:700;font-size:15px}
+.cta span{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.08em}
+
+/* calculator */
+.curs{display:flex;gap:8px;overflow-x:auto;margin:22px -20px 0;padding:2px 20px 10px;scrollbar-width:none;scroll-snap-type:x proximity}
+.curs::-webkit-scrollbar{display:none}
+.cur{flex:none;display:flex;align-items:center;gap:7px;border:1px solid var(--rule);background:none;border-radius:999px;padding:5px 12px 5px 5px;scroll-snap-align:start}
+.cur img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+.cur b{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em}
+.cur[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.board{margin-top:12px;border-top:1px solid var(--ink)}
+.bline{padding:18px 0 16px;border-bottom:1px solid var(--rule)}
+.bline .mono{display:flex;justify-content:space-between}
+.amt{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+.amt input{flex:1;min-width:0;border:0;background:none;outline:none;font-family:var(--serif);font-size:60px;line-height:1.1;padding:0;color:var(--ink)}
+.amt input::placeholder{color:var(--rule)}
+.amt .u{font-size:15px;color:var(--ink2);white-space:nowrap}
+.out{font-family:var(--serif);font-size:60px;line-height:1.1;margin-top:6px;word-break:break-all}
+.out .approx{font-size:34px;color:var(--muted);margin-right:4px}
+.feel{font-size:14px;color:var(--ink2);margin-top:10px;line-height:1.7}
+.feel b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.quick button{border:1px dashed var(--rule);background:none;border-radius:4px;padding:5px 9px;font-size:12px;color:var(--ink2)}
+.quick button b{font-family:var(--mono);font-weight:500;margin-left:4px;color:var(--ink)}
+.quick button:hover{border-style:solid;border-color:var(--ink)}
+
+/* tabbar */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--ink);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .wrap{display:grid;grid-template-columns:1fr 1fr}
+nav.tabs button{border:0;background:none;padding:14px 0 15px;font-size:14px;color:var(--muted);font-weight:500;display:flex;justify-content:center;align-items:baseline;gap:8px}
+nav.tabs button .mono{font-size:10px}
+nav.tabs button[aria-selected="true"]{color:var(--ink);font-weight:700}
+nav.tabs button[aria-selected="true"] .mono{color:var(--stamp)}
+nav.tabs button+button{border-left:1px solid var(--rule)}
+[hidden]{display:none!important}
+@media (min-width:640px){ .title h1{font-size:44px} .amt input,.out{font-size:76px} }
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="mast">
+    <span class="mono">Monosashi · Vol.2026</span>
+    <span class="mono live" id="live"><i></i><span id="liveTxt">為替 取得中</span></span>
+  </div>
+
+  <!-- ランキング -->
+  <section id="tab-rank">
+    <div class="title">
+      <h1>世界の物価<br><em>ものさし</em></h1>
+      <p id="lead">日本を <span class="num" style="font-size:18px">1.0</span> として、27の国・地域を一本の目盛りに並べました。</p>
+    </div>
+
+    <div class="modes" role="group" aria-label="見かた">
+      <button data-mode="travel" aria-pressed="true">旅行者の目線</button>
+      <button data-mode="life" aria-pressed="false">暮らしの目線</button>
+    </div>
+
+    <div class="ruler" id="ruler"><div class="track" id="track"><div class="inner">
+      <div class="marks" id="marks"></div>
+      <div class="scale" id="scale"></div>
+    </div></div></div>
+    <div class="ends"><span class="mono" id="endL">← 安い</span><span class="mono swipe">⟷ スワイプ・国旗をタップ</span><span class="mono" id="endR">高い →</span></div>
+
+    <div class="shead">
+      <span class="mono" id="listHead">Ranking</span>
+      <div class="views" role="group" aria-label="表示">
+        <button data-view="list" aria-pressed="true">LIST</button>
+        <button data-view="map" aria-pressed="false">MAP</button>
+      </div>
+    </div>
+    <ol class="list" id="list"></ol>
+    <div id="mapwrap" hidden>
+      <div class="mapbox">
+        <div class="mapbtns"><button data-zoom="world" class="on">WORLD</button><button data-zoom="asia">ASIA</button></div>
+        <div id="map"><div class="maploading mono">Loading map…</div></div>
+        <div class="legend"><span class="mono" id="legL">安い</span><span class="grad"></span><span class="mono" id="legR">高い</span></div>
+      </div>
+    </div>
+
+    <p class="foot mono" id="foot"></p>
+  </section>
+
+  <!-- 電卓 -->
+  <section id="tab-calc" hidden>
+    <div class="title">
+      <h1>現地の値段を<br><em>円</em>にする</h1>
+      <p>メニューや値札の数字を、そのまま入れるだけ。</p>
+    </div>
+    <div class="curs" id="curs" role="group" aria-label="通貨"></div>
+    <div class="board">
+      <div class="bline">
+        <div class="mono"><span id="cFrom">THB</span><span id="cRate"></span></div>
+        <label class="amt"><input id="calcAmount" type="text" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="現地の値段"></label>
+      </div>
+      <div class="bline">
+        <div class="mono"><span>JPY</span><span>日本円</span></div>
+        <div class="out" id="calcYen"><span class="approx">≈</span>¥0</div>
+        <div class="feel" id="calcFeel"></div>
+      </div>
+    </div>
+    <div class="quick" id="calcChips"></div>
+    <p class="foot mono" id="foot2"></p>
+  </section>
+</main>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="grip"></div><div class="in" id="sheetBody"></div></div>
+
+<nav class="tabs"><div class="wrap" role="tablist">
+  <button role="tab" data-tab="rank" aria-selected="true"><span class="mono">01</span>ランキング</button>
+  <button role="tab" data-tab="calc" aria-selected="false"><span class="mono">02</span>電卓</button>
+</div></nav>
+
+<script>
+(() => {
+  const S = { data:null, rates:null, rateDate:null, rateLive:false, mode:'travel', view:'list', mapReady:false, calc:'TH' };
+  const store = {
+    get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } },
+    set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
+  };
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+
+  const EN = {JP:'Japan',KR:'Korea',TW:'Taiwan',CN:'China',HK:'Hong Kong',TH:'Thailand',VN:'Vietnam',KH:'Cambodia',SG:'Singapore',MY:'Malaysia',
+    ID:'Indonesia',PH:'Philippines',IN:'India',AU:'Australia',NZ:'New Zealand',US:'United States',HI:'Hawaii',CA:'Canada',MX:'Mexico',
+    GB:'United Kingdom',FR:'France',DE:'Germany',IT:'Italy',ES:'Spain',CH:'Switzerland',AE:'Dubai',TR:'Türkiye'};
+
+  // 旅行1日の「かご」／1か月の暮らしの「かご」
+  const TRAVEL = { hotel:1, lunch:2.5, latte:1, beer:2, transit:4, taxi:1, coke:1 };
+  const LIFE = { rent:1, lunch:22, transit:44, coke:15, latte:8, beer:8 };
+
+  const yenPer = cur => (S.rates && S.rates[cur]) || S.data.fallbackRates[cur];
+  const toYen = (c, v) => v == null ? null : v * yenPer(c.currency);
+  const basket = (c, b) => Object.entries(b).reduce((s,[k,w]) => s + (c.prices[k] ?? 0) * w, 0);
+  const byId = id => S.data.countries.find(c => c.id === id);
+  const japan = () => byId('JP');
+  const travelDay = c => basket(c, TRAVEL) * yenPer(c.currency);
+  const travelRatio = c => travelDay(c) / travelDay(japan());
+  const lifePower = c => c.wage.avgMonth / basket(c, LIFE);
+  const lifeRatio = c => lifePower(c) / lifePower(japan());
+  const ratio = (c, m=S.mode) => m === 'travel' ? travelRatio(c) : lifeRatio(c);
+  const goodness = (c, m=S.mode) => m === 'travel' ? travelRatio(c) : 1 / lifeRatio(c); // 小さいほどうれしい
+
+  // 色
+  const hex = h => { h = h.trim().replace('#',''); return [0,2,4].map(i => parseInt(h.slice(i,i+2),16)) };
+  const mix = (a,b,t) => `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`;
+  function colorFor(g){
+    const cs = getComputedStyle(document.documentElement);
+    const C = hex(cs.getPropertyValue('--cheap')), M = hex(cs.getPropertyValue('--mid')), P = hex(cs.getPropertyValue('--pricey'));
+    let t = Math.log(g) / Math.log(2.2); t = Math.max(-1, Math.min(1, t));
+    return t < 0 ? mix(M, C, Math.pow(-t,.7)) : mix(M, P, Math.pow(t,.7));
+  }
+
+  // 文字の色は3段階だけ（安い＝青／ほぼ同じ＝灰／高い＝赤）にして直感的に
+  const textColor = g => g < 0.9 ? 'var(--cheap)' : g > 1.1 ? 'var(--pricey)' : 'var(--muted)';
+
+  // 表示
+  const fmtYen = v => v == null ? '—' : v >= 100000 ? '¥' + (v/10000).toFixed(1).replace(/\.0$/,'') + '万' : '¥' + Math.round(v).toLocaleString('ja-JP');
+  const fmtLocal = v => v == null ? '—' : v.toLocaleString('ja-JP', { maximumFractionDigits: v < 100 ? 2 : 0 });
+  const fmtR = r => r >= 10 ? r.toFixed(0) : r.toFixed(2);
+  const fmtRate = v => v >= 1 ? v.toFixed(2).replace(/\.?0+$/,'') : v.toPrecision(3);
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  const flagSrc = (c, w=80) => `https://flagcdn.com/w${w}/${c.id==='HI'?'us-hi':c.id.toLowerCase()}.png`;
+
+  // ---------- ものさし ----------
+  function renderRuler(){
+    const cs = S.data.countries, rs = cs.map(c => ratio(c));
+    const lo = Math.min(...rs, 1) / 1.15, hi = Math.max(...rs, 1) * 1.15;
+    const L = Math.log(lo), R = Math.log(hi);
+    const X = r => (Math.log(r) - L) / (R - L) * 100;
+    // 横にスワイプできる巻尺。国が多い分だけ幅を広げて、積み上がりを減らす
+    const view = $('#ruler').clientWidth || 360;
+    const W = Math.max(view - 56, 700);
+    $('#track').style.width = (W + 56) + 'px';
+    const gap = 27 / W * 100, step = 26;
+    // 重なる国は上に積む
+    const items = cs.map(c => ({ c, x: X(ratio(c)) })).sort((a,b) => a.x - b.x);
+    const lanes = [];
+    items.forEach(it => {
+      let l = lanes.findIndex(last => it.x - last >= gap);
+      if (l < 0){ l = lanes.length; lanes.push(-1e9) }
+      lanes[l] = it.x; it.lane = l;
+    });
+    const H = lanes.length * step + 18;
+    $('#marks').style.height = H + 'px';
+    $('#marks').innerHTML = items.map(({c,x,lane}) => {
+      const col = c.id === 'JP' ? 'var(--stamp)' : colorFor(goodness(c));
+      const r = ratio(c);
+      return `<span class="stick" style="left:${x}%;height:${lane*step + 18}px"></span>
+        <button class="marker" data-id="${c.id}" style="left:${x}%;bottom:${lane*step + 12}px;--ring:${col}" aria-label="${esc(c.name)} ${fmtR(r)}倍">
+          <img src="${flagSrc(c,40)}" alt=""><span class="tip">${esc(c.name)} ${fmtR(r)}×</span></button>`;
+    }).join('');
+    // 日本の位置が画面の左寄り1/3に来るようにスクロール
+    const jx = X(1) / 100 * W + 28;
+    $('#ruler').scrollLeft = Math.max(0, jx - view * 0.62);
+    // 目盛り
+    const minors = [], majors = [];
+    for (let v = 0.1; v < 10; v = +(v + (v < 1 ? 0.1 : v < 2 ? 0.25 : 0.5)).toFixed(2)) if (v > lo && v < hi) minors.push(v);
+    [0.25,0.5,0.75,1.5,2,3,5].forEach(v => { if (v > lo && v < hi) majors.push(v) });
+    $('#scale').innerHTML =
+      minors.map(v => `<span class="tick minor" style="left:${X(v)}%"></span>`).join('') +
+      majors.map(v => `<span class="tick major" style="left:${X(v)}%"></span><span class="tlabel" style="left:${X(v)}%">${v}×</span>`).join('') +
+      `<span class="tick base" style="left:${X(1)}%"></span><span class="tlabel base" style="left:${X(1)}%">日本 1.0</span>`;
+    $('#endL').textContent = S.mode === 'travel' ? '← 安い' : '← 苦しい';
+    $('#endR').textContent = S.mode === 'travel' ? '高い →' : '豊か →';
+  }
+
+  // ---------- 一覧 ----------
+  function renderList(){
+    const cs = [...S.data.countries].sort((a,b) => S.mode === 'travel' ? travelRatio(a) - travelRatio(b) : lifeRatio(b) - lifeRatio(a));
+    $('#listHead').textContent = S.mode === 'travel' ? 'Ranking — 旅行1日の費用 / 安い順' : 'Ranking — 給料で買える暮らし / 豊かな順';
+    $('#list').innerHTML = cs.map((c,i) => {
+      const r = ratio(c), jp = c.id === 'JP';
+      const col = jp ? 'var(--ink)' : textColor(goodness(c));
+      const sub = S.mode === 'travel' ? `${fmtYen(travelDay(c))} / 日` : `手取り ${fmtYen(toYen(c, c.wage.avgMonth))} / 月`;
+      return `<li><button class="row${jp?' jp':''}" data-id="${c.id}">
+        <span class="rk">${i+1}</span>
+        <img class="fl" src="${flagSrc(c,80)}" alt="" loading="lazy">
+        <span class="nm">${esc(c.name)}${jp?'<span class="stampmark">基準</span>':''}<span class="en">${EN[c.id]} · ${esc(c.city)}</span></span>
+        <span class="val"><span class="num" style="color:${col}">${fmtR(r)}</span><span class="x" style="color:${col}">×</span><small>${sub}</small></span>
+      </button></li>`;
+    }).join('');
+    $('#legL').textContent = S.mode === 'travel' ? '安い' : '豊か';
+    $('#legR').textContent = S.mode === 'travel' ? '高い' : '苦しい';
+  }
+
+  function renderAll(){ renderRuler(); renderList(); if (S.mapReady) paintMap() }
+
+  // ---------- 詳細（チケット） ----------
+  function openSheet(id){
+    const c = byId(id), jp = japan();
+    const tr = travelRatio(c), lr = lifeRatio(c);
+    const avgHour = toYen(c, c.wage.avgMonth) / 160, jpHour = jp.wage.avgMonth / 160;
+    const bm = toYen(c, c.prices.bigmac);
+    const row = (label, v, y, r, inv) => `<li><span class="lb"><span>${label}</span><span class="loc">${v==null?'':fmtLocal(v)+' '+esc(c.unit)}</span></span>
+      <span class="yen">${fmtYen(y)}</span><span class="rt" style="color:${r==null?'var(--muted)':textColor(inv?1/r:r)}">${r==null?'—':fmtR(r)+'×'}</span></li>`;
+    const items = S.data.items.map(it => {
+      const v = c.prices[it.key], y = toYen(c, v), r = y == null ? null : y / jp.prices[it.key];
+      return row(it.label, v, y, r, false);
+    }).join('');
+    const wages = [['最低時給', c.wage.minHour, jp.wage.minHour], ['平均手取り / 月', c.wage.avgMonth, jp.wage.avgMonth]]
+      .map(([l, v, jv]) => { const y = toYen(c, v); return row(l, v, y, y == null ? null : y / jv, true) }).join('');
+    $('#sheetBody').innerHTML = `
+      <div class="tk-top"><span class="mono">${c.id} · ${c.currency} · 1 ${esc(c.unit)} = ${fmtRate(yenPer(c.currency))}円</span><button class="close" aria-label="閉じる">✕</button></div>
+      <div class="tk-name"><img src="${flagSrc(c,160)}" alt=""><div><h2 id="sheetTitle">${esc(c.name)}</h2><span class="en2">${EN[c.id]}, ${esc(c.city)}</span></div></div>
+      <div class="tk-stats">
+        <div><span class="mono">旅行1日</span><span class="num">${fmtYen(travelDay(c))}</span><span class="cmp" style="color:${textColor(tr)}">日本の ${fmtR(tr)}×</span></div>
+        <div><span class="mono">給料で買える暮らし</span><span class="num">${fmtR(lr)}×</span><span class="cmp" style="color:${textColor(1/lr)}">日本 = 1.00</span></div>
+      </div>
+      ${bm != null ? `<div class="perf"></div>
+      <p class="quote">ビッグマック1個は、平均時給で <b>${Math.max(1,Math.round(bm/avgHour*60))}分</b> の労働。<small>日本では約${Math.round(jp.prices.bigmac/jpHour*60)}分。</small></p>` : ''}
+      <div class="perf"></div>
+      <div class="rc-h"><span class="mono">Prices</span><span class="mono">円 / 日本比</span></div>
+      <ul class="rc">${items}</ul>
+      <div class="rc-h"><span class="mono">Wages</span><span class="mono">円 / 日本比</span></div>
+      <ul class="rc">${wages}</ul>
+      <div class="perf"></div>
+      <div class="notes">
+        <div class="note"><span class="mono">Tip</span><span>${esc(c.tip)}</span></div>
+        <div class="note"><span class="mono">Tax</span><span>${esc(c.tax)}</span></div>
+      </div>
+      ${c.memo ? `<p class="memo">※ ${esc(c.memo)}</p>` : ''}
+      ${c.id !== 'JP' ? `<button class="cta" data-calc="${c.id}">${esc(c.unit)}を円に計算する<span>${c.currency} → JPY</span></button>` : ''}
+    `;
+    $('#sheet').classList.add('on'); $('#backdrop').classList.add('on');
+    $('#sheet').scrollTop = 0; document.body.style.overflow = 'hidden';
+  }
+  function closeSheet(){ $('#sheet').classList.remove('on'); $('#backdrop').classList.remove('on'); document.body.style.overflow = '' }
+
+  // ---------- 地図 ----------
+  const loadScript = src => new Promise((ok,ng) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ng; document.head.appendChild(s) });
+  let M = {};
+  async function initMap(){
+    if (S.mapReady || M.loading) return;
+    M.loading = true;
+    try{
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js');
+      await loadScript('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js');
+      const topo = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json')).json();
+      const W = 960;
+      const proj = d3.geoNaturalEarth1().rotate([-140,0]).fitWidth(W, {type:'Sphere'});
+      const yTop = proj([140,64])[1], yBot = proj([140,-48])[1], H = yBot - yTop;
+      const path = d3.geoPath(proj);
+      const svg = d3.select('#map').html('').append('svg').attr('viewBox', `0 ${yTop} ${W} ${H}`).attr('role','img').attr('aria-label','物価の世界地図');
+      const g = svg.append('g');
+      g.append('path').attr('class','grat').attr('d', path(d3.geoGraticule().step([30,30])()));
+      g.append('path').attr('class','land').attr('d', path(topojson.feature(topo, topo.objects.land)));
+      const dots = g.append('g').selectAll('g').data(S.data.countries).join('g')
+        .attr('transform', c => `translate(${proj([c.lon,c.lat])})`).style('cursor','pointer')
+        .on('click', (e,c) => openSheet(c.id));
+      dots.append('circle');
+      dots.append('text').attr('class','maplabel');
+      const size = k => {
+        const s = 1/Math.sqrt(k);
+        dots.select('circle').attr('r', 14*s).attr('stroke-width', 3/k);
+        dots.select('text').attr('font-size', 21*s).attr('x', 19*s).attr('y', 7*s).attr('stroke-width', 6/k).attr('display', k >= 1.8 ? null : 'none');
+      };
+      const zoom = d3.zoom().scaleExtent([1,8]).translateExtent([[0,yTop],[W,yBot]]).on('zoom', e => { g.attr('transform', e.transform); size(e.transform.k) });
+      svg.call(zoom);
+      M = { svg, zoom, proj, dots, W, yTop, H };
+      size(1);
+      $$('[data-zoom]').forEach(b => b.onclick = () => { $$('[data-zoom]').forEach(x => x.classList.toggle('on', x===b)); zoomTo(b.dataset.zoom) });
+      S.mapReady = true; paintMap();
+    }catch(err){
+      $('#map').innerHTML = '<div class="maploading mono">地図を読み込めませんでした</div>';
+      M.loading = false;
+    }
+  }
+  function paintMap(){
+    M.dots.select('circle').attr('fill', c => c.id === 'JP' ? getComputedStyle(document.documentElement).getPropertyValue('--ink') : colorFor(goodness(c)));
+    M.dots.select('text').text(c => `${c.name} ${fmtR(ratio(c))}`);
+  }
+  function zoomTo(which){
+    if (which === 'world') return M.svg.transition().duration(600).call(M.zoom.transform, d3.zoomIdentity);
+    const [x0,y0] = M.proj([72,42]), [x1,y1] = M.proj([142,-9]);
+    const k = Math.min(M.W/(x1-x0), M.H/(y1-y0)) * 0.95;
+    M.svg.transition().duration(600).call(M.zoom.transform, d3.zoomIdentity.translate(M.W/2 - k*(x0+x1)/2, (M.yTop + M.H/2) - k*(y0+y1)/2).scale(k));
+  }
+
+  // ---------- 電卓 ----------
+  function initCalc(){
+    const order = [...S.data.countries].filter(c => c.id !== 'JP').sort((a,b) => travelRatio(a) - travelRatio(b));
+    $('#curs').innerHTML = order.map(c => `<button class="cur" data-cur="${c.id}" aria-pressed="false" title="${esc(c.name)}"><img src="${flagSrc(c,40)}" alt=""><b>${c.id==='HI'?'HI':c.currency}</b></button>`).join('');
+    S.calc = byId(store.get('wp_calc')) ? store.get('wp_calc') : 'TH';
+    $('#calcAmount').addEventListener('input', updateCalc);
+    updateCalc();
+  }
+  function setCalc(id){
+    S.calc = id; store.set('wp_calc', id); updateCalc();
+    const b = $(`[data-cur="${id}"]`); if (b) b.scrollIntoView({ inline:'center', block:'nearest', behavior:'smooth' });
+  }
+  function updateCalc(){
+    const c = byId(S.calc);
+    $$('.cur').forEach(b => b.setAttribute('aria-pressed', b.dataset.cur === S.calc));
+    const raw = $('#calcAmount').value.replace(/[０-９．]/g, ch => String.fromCharCode(ch.charCodeAt(0)-0xFEE0)).replace(/[,，\s]/g,'');
+    const v = parseFloat(raw) || 0, y = v * yenPer(c.currency), tr = travelRatio(c);
+    $('#cFrom').textContent = `${c.currency} · ${c.name}の${c.unit}`;
+    $('#cRate').textContent = `1 = ${fmtRate(yenPer(c.currency))} JPY`;
+    $('#calcYen').innerHTML = `<span class="approx">≈</span>¥${Math.round(y).toLocaleString('ja-JP')}`;
+    $('#calcFeel').innerHTML = v ? `${esc(c.name)}の物価は日本の ${fmtR(tr)}倍。<br>日本の感覚でいうと <b>${fmtYen(y/tr)}</b> くらいの買い物です。` : `${esc(c.name)}の物価は日本の ${fmtR(tr)}倍です。`;
+    const lab = { lunch:'ランチ', latte:'ラテ', beer:'ビール', taxi:'タクシー', hotel:'ホテル1泊' };
+    $('#calcChips').innerHTML = Object.keys(lab).filter(k => c.prices[k] != null)
+      .map(k => `<button data-v="${c.prices[k]}">${lab[k]}<b>${fmtLocal(c.prices[k])}</b></button>`).join('');
+  }
+
+  // ---------- 為替 ----------
+  async function loadRates(){
+    const cached = store.get('wp_rates');
+    if (cached){ try{ const o = JSON.parse(cached); S.rates = o.rates; S.rateDate = o.date } catch(e){} }
+    try{
+      const j = await (await fetch('https://open.er-api.com/v6/latest/JPY')).json();
+      if (j.result !== 'success') throw 0;
+      const rates = { JPY: 1 };
+      Object.keys(S.data.fallbackRates).forEach(k => { if (j.rates[k]) rates[k] = 1 / j.rates[k] });
+      S.rates = rates; S.rateLive = true;
+      const d = new Date(j.time_last_update_unix * 1000);
+      S.rateDate = `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;
+      store.set('wp_rates', JSON.stringify({ rates, date: S.rateDate }));
+    }catch(e){}
+    $('#live').classList.toggle('on', S.rateLive);
+    $('#liveTxt').textContent = S.rateLive ? `為替 ${S.rateDate}` : S.rateDate ? `為替 ${S.rateDate}（保存分）` : '為替 目安値';
+    const f = `為替：${S.rateLive ? S.rateDate + ' 自動更新' : '目安値'}<br>値段・給料：${S.data.updated} 時点の目安（概算）<br>旅行1日＝ホテル1泊・食事2.5回・コーヒー・ビール2杯・電車4回・タクシー1回`;
+    $('#foot').innerHTML = f; $('#foot2').innerHTML = f;
+  }
+
+  // ---------- イベント ----------
+  function bind(){
+    $$('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; $$('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x===b)); renderAll() });
+    $$('[data-view]').forEach(b => b.onclick = () => {
+      S.view = b.dataset.view; $$('[data-view]').forEach(x => x.setAttribute('aria-pressed', x===b));
+      $('#list').hidden = S.view !== 'list'; $('#mapwrap').hidden = S.view !== 'map';
+      if (S.view === 'map') initMap();
+    });
+    $('#list').onclick = e => { const r = e.target.closest('.row'); if (r) openSheet(r.dataset.id) };
+    $('#marks').onclick = e => { const r = e.target.closest('.marker'); if (r) openSheet(r.dataset.id) };
+    $('#backdrop').onclick = closeSheet;
+    $('#sheet').onclick = e => {
+      if (e.target.closest('.close')) closeSheet();
+      const b = e.target.closest('[data-calc]');
+      if (b){ closeSheet(); $('#calcAmount').value = ''; showTab('calc'); setCalc(b.dataset.calc); setTimeout(() => $('#calcAmount').focus(), 380) }
+    };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet() });
+    $$('[data-tab]').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+    $('#curs').onclick = e => { const b = e.target.closest('[data-cur]'); if (b) setCalc(b.dataset.cur) };
+    $('#calcChips').onclick = e => { const b = e.target.closest('[data-v]'); if (b){ $('#calcAmount').value = b.dataset.v; updateCalc() } };
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(renderRuler, 120) });
+  }
+  function showTab(t){
+    $$('[data-tab]').forEach(x => x.setAttribute('aria-selected', x.dataset.tab === t));
+    $('#tab-rank').hidden = t !== 'rank'; $('#tab-calc').hidden = t !== 'calc';
+    window.scrollTo(0,0);
+    if (t === 'calc'){ setTimeout(() => $(`[data-cur="${S.calc}"]`)?.scrollIntoView({ inline:'center', block:'nearest' }), 0) }
+  }
+
+  (async () => {
+    S.data = await (await fetch('data.json')).json();
+    bind(); renderAll(); initCalc();
+    await loadRates();
+    renderAll(); updateCalc();
+  })();
+})();
+</script>
+</body>
+</html>
