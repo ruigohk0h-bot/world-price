@@ -70,6 +70,15 @@ button{cursor:pointer}
 #tab-world .modes button{white-space:nowrap}
 .wnote{margin:12px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted)}
 .wnote b{color:var(--ink);font-weight:700}
+.guide{margin:26px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.guide summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"＋";color:var(--muted)}
+.guide[open] summary::after{content:"－"}
+.guide dl{margin:0 0 16px}
+.guide dt{font-weight:700;font-size:14px;margin:14px 0 4px}
+.guide dd{margin:0;font-size:13px;line-height:1.75;color:var(--muted)}
+.guide dd b{color:var(--ink)}
 
 /* ruler */
 .ruler{position:relative;margin:22px -20px 0;user-select:none;overflow-x:auto;scrollbar-width:none;
@@ -293,6 +302,7 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
       <button data-wmode="rich" aria-pressed="false">豊かさ</button>
       <button data-wmode="grow" aria-pressed="false">成長</button>
       <button data-wmode="bigmac" aria-pressed="false">ビッグマック</button>
+      <button data-wmode="fly" aria-pressed="false">飛行時間</button>
     </div>
     <p class="wnote" id="wNote"></p>
     <div class="wmap" id="wmap"><div class="maploading mono">Loading map…</div></div>
@@ -306,6 +316,23 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
       <div><span class="mono" id="topLh"></span><ol id="topL"></ol></div>
       <div><span class="mono" id="topRh"></span><ol id="topR"></ol></div>
     </div>
+    <details class="guide" open>
+      <summary>物価・豊かさ・成長…それぞれの違い</summary>
+      <dl>
+        <dt>物価 ── 今、その国の値段は高い？安い？</dt>
+        <dd>家賃・電気代・食料品・外食・サービスなどを全部ひっくるめた、<b>国全体の値段の平均</b>。日本の何倍かで表します。平均なので、観光客が使うお店の値段とはずれることがあります。<br>例：ベトナム 0.44×（日本の半分以下）、スイス 1.96×（約2倍）</dd>
+        <dt>豊かさ ── 1人あたりどれだけ稼いでいる？</dt>
+        <dd>1人あたりの稼ぎ（GDP）を、物価の差をならして比べたもの。<b>「物価」は値段、「豊かさ」は稼ぎ</b>。物価が安くても稼ぎが多ければ暮らしは楽、という見方ができます。外国の大企業が多い国（アイルランド・シンガポール）は実感より高く出ます。<br>例：シンガポール 2.96×、ベトナム 0.34×</dd>
+        <dt>成長 ── 国の経済は伸びている？</dt>
+        <dd>2026年に国全体の稼ぎ（GDP）が前年より何%増えそうか。<b>今の大きさではなく「伸びる勢い」</b>なので、まだ小さい国ほど大きな数字が出やすいです。<br>例：ベトナム ＋8.4%、日本 ＋0.7%</dd>
+        <dt>ビッグマック ── 同じ商品の値段で比べると？</dt>
+        <dd>世界中ほぼ同じ中身のビッグマック1個の値段を、日本と比べたもの。<b>統計の推計ではなく実際の店頭価格</b>なので、旅行の実感に近い数字です。調査のある約70か国だけ色がつきます。</dd>
+        <dt>飛行時間 ── 東京から何時間？</dt>
+        <dd>東京から首都までの最短距離をもとにした<b>直行便の目安</b>。乗り継ぎがあると長くなり、ヨーロッパ行きはロシア上空を避けるため実際は1〜2時間ほど長めです。</dd>
+        <dt>おまけ：インフレ率とは？</dt>
+        <dd>「1年で値段がどれだけ上がったか」。<b>物価が「今の高さ」なら、インフレ率は「上がる速さ」</b>。トルコのように今は安くても、インフレ率が高い国は来年には値段が上がっています。</dd>
+      </dl>
+    </details>
     <p class="foot mono" id="foot3"></p>
   </section>
 
@@ -504,20 +531,23 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
     price: { label:'物価', bins:[0.4, 0.6, 0.85, 1.15, 1.4, 1.7], good:false, L:'← 安い', R:'高い →', topL:'安い国 TOP5', topR:'高い国 TOP5', unit:'×' },
     rich:  { label:'豊かさ', bins:[0.25, 0.5, 0.8, 1.2, 1.5, 2], good:true, L:'← 所得が低い', R:'豊か →', topL:'豊かな国 TOP5', topR:'所得が低い国 TOP5', unit:'×' },
     grow:  { label:'成長', bins:[-1, 1, 2, 3.5, 5, 7], good:true, L:'← 縮んでいる', R:'伸びている →', topL:'伸びている国 TOP5', topR:'縮んでいる国 TOP5', unit:'%' },
-    bigmac:{ label:'ビッグマック', bins:[0.6, 0.75, 0.9, 1.15, 1.5, 2], good:false, L:'← 安い', R:'高い →', topL:'安い国 TOP5', topR:'高い国 TOP5', unit:'×' }
+    bigmac:{ label:'ビッグマック', bins:[0.6, 0.75, 0.9, 1.15, 1.5, 2], good:false, L:'← 安い', R:'高い →', topL:'安い国 TOP5', topR:'高い国 TOP5', unit:'×' },
+    fly:   { label:'飛行時間', bins:[3, 5, 8, 11, 14, 17], good:false, L:'← 近い', R:'遠い →', topL:'近い国 TOP5', topR:'遠い国 TOP5', unit:'h' }
   };
   // 数字の意味（モードごとの注意書き）
   const WNOTE = {
     price:  '<b>国全体の物価水準</b>（家賃・サービスなども含めた平均）。観光で使うお店の値段とはずれることがあります。旅行の体感は「ランキング」タブの方が近いです。',
     rich:   '<b>1人あたりの稼ぎ</b>を、物価の差をならして比べたもの。外国の大企業が多い国（アイルランド、シンガポールなど）は実感より高く出ます。',
     grow:   '<b>2026年の経済成長率の見込み</b>（前年比）。小さな国や資源国、紛争のある国は年によって大きく上下します。',
-    bigmac: '<b>実際のお店の値段</b>（ビッグマック1個）を日本と比べたもの。調査のある国だけ色がつきます。'
+    bigmac: '<b>実際のお店の値段</b>（ビッグマック1個）を日本と比べたもの。調査のある国だけ色がつきます。',
+    fly:    '<b>東京から首都まで、直行便で何時間か</b>の目安。乗り継ぎがあるともっとかかります。'
   };
   const W = { list:null, mode:'price', sel:'JPN', ready:false, loading:false };
   const dn = (() => { try { return new Intl.DisplayNames(['ja'], { type:'region' }) } catch(e){ return null } })();
   const jaName = w => { try { const n = dn && dn.of(w.iso2); if (n && n !== w.iso2) return n } catch(e){} return w.en };
   const wFlag = w => `https://flagcdn.com/w80/${w.iso2.toLowerCase()}.png`;
-  const fmtW = (v, m) => v == null ? '—' : m === 'grow' ? (v > 0 ? '+' : '') + v.toFixed(1) + '%' : fmtR(v) + '×';
+  const fmtW = (v, m) => v == null ? '—' : m === 'grow' ? (v > 0 ? '+' : '') + v.toFixed(1) + '%' : m === 'fly' ? '約' + v + '時間' : fmtR(v) + '×';
+  const fmtPop = p => p == null ? '—' : p >= 100 ? (p / 100).toFixed(1).replace(/\.0$/, '') + '億人' : p >= 1 ? Math.round(p * 100).toLocaleString() + '万人' : Math.round(p * 100) + '万人';
   function heatIndex(v, m){
     const i = WM[m].bins.filter(t => v >= t).length;   // 0〜6（値が小さい→大きい）
     return WM[m].good ? 6 - i : i;                     // 0=青 … 6=赤
@@ -560,7 +590,7 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
       svg.call(zoom);
       Object.assign(W, { svg, zoom, proj, Wd, yTop, H, ready:true });
       $('#wLead').textContent = `${W.list.length}の国・地域を、日本とくらべて塗り分けました。`;
-      $('#foot3').innerHTML = `出典：IMF World Economic Outlook（${world.year}年の推計値）／The Economist ビッグマック指数（${world.bigmacDate}調査）<br>物価＝GDPベースの物価水準（日本＝1）／豊かさ＝1人あたりGDP・購買力平価（日本＝1）<br>成長＝実質GDP成長率の見込み（前年比）／ビッグマック＝1個の値段（日本＝1）<br>年単位の値なので、毎日の為替の動きは入っていません。`;
+      $('#foot3').innerHTML = `出典：IMF World Economic Outlook（${world.year}年の推計値）／The Economist ビッグマック指数（${world.bigmacDate}調査）<br>物価＝GDPベースの物価水準（日本＝1）／豊かさ＝1人あたりGDP・購買力平価（日本＝1）<br>成長＝実質GDP成長率の見込み（前年比）／ビッグマック＝1個の値段（日本＝1）<br>飛行時間＝東京から首都までの最短距離をもとにした直行便の目安／人口＝IMF推計<br>年単位の値なので、毎日の為替の動きは入っていません。`;
       paintWorld();
     }catch(err){
       $('#wmap').innerHTML = '<div class="maploading mono">地図を読み込めませんでした</div>';
@@ -573,7 +603,8 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
     W.paths.style('fill', f => { const w = wOf(f); return w ? heatFill(w[m], m) : 'var(--land)' });
     $('#wNote').innerHTML = WNOTE[m];
     // 凡例（左＝青、右＝赤にそろえる）
-    let caps = m === 'grow'
+    let caps = m === 'fly' ? [`<${th[0]}h`, ...th.slice(0,5).map(t => `${t}h`), `>${th[5]}h`]
+      : m === 'grow'
       ? [`<${th[0]}%`, ...th.slice(0,5).map(t => `${t}%`), `>${th[5]}%`]
       : [`<${th[0]}`, ...th.slice(0,5).map((t,i) => i === 2 ? '≈1' : `${t}`), `>${th[5]}`];
     let cols = caps.map((c, i) => cfg.good ? 6 - i : i);
@@ -606,8 +637,8 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
     $('#wcard').innerHTML = `
       <div class="top"><img src="${wFlag(w)}" alt="">
         <div><div class="wn">${esc(jaName(w))}</div><span class="mono">${esc(w.en)} · ${esc(REGION_JA[w.region] || w.region)}</span></div>
-        <div class="wv"><span class="mono">${WM[m].label}${m === 'grow' ? '' : '（日本＝1）'}</span><br><span class="num" style="color:${heatText(v, m)}">${v == null ? '—' : m === 'grow' ? fmtW(v, m) : fmtR(v)}</span>${v != null && m !== 'grow' ? '<span class="x">×</span>' : ''}</div></div>
-      <div class="sub">${others}${w.bigmacUsd ? `<span>ビッグマック約 <b>${Math.round(w.bigmacUsd * yenPer('USD')).toLocaleString()}円</b></span>` : ''}<span>${m === 'bigmac' ? W.meta.bigmacDate.slice(0,4) + '年' + (+W.meta.bigmacDate.slice(5,7)) + '月調査' : esc(W.meta.year) + '年（IMF推計）'}</span></div>
+        <div class="wv"><span class="mono">${m === 'fly' ? '東京から（直行便）' : WM[m].label + (m === 'grow' ? '' : '（日本＝1）')}</span><br><span class="num" style="color:${heatText(v, m)}">${v == null ? '—' : m === 'grow' ? fmtW(v, m) : m === 'fly' ? v : fmtR(v)}</span>${v != null && m !== 'grow' ? `<span class="x">${m === 'fly' ? '時間' : '×'}</span>` : ''}</div></div>
+      <div class="sub"><span>人口 <b>${fmtPop(w.pop)}</b></span>${w.cap ? `<span>首都 <b>${esc(w.cap)}</b></span>` : ''}${others}${w.bigmacUsd ? `<span>ビッグマック約 <b>${Math.round(w.bigmacUsd * yenPer('USD')).toLocaleString()}円</b></span>` : ''}<span>${m === 'bigmac' ? W.meta.bigmacDate.slice(0,4) + '年' + (+W.meta.bigmacDate.slice(5,7)) + '月調査' : esc(W.meta.year) + '年（IMF推計）'}</span></div>
       ${detail ? `<button class="cta" data-open="${detail}">品目ごとの値段を見る<span>DETAIL →</span></button>` : ''}`;
   }
 

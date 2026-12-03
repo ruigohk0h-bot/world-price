@@ -8,12 +8,14 @@
       NGDPDPC   1人あたりGDP（米ドル）
       PPPPC     1人あたりGDP（購買力平価）
       NGDP_RPCH 実質GDP成長率（%）
+      LP        人口（百万人）
     物価   = NGDPDPC ÷ PPPPC を日本＝1 で比べたもの（国全体の物価水準）
     豊かさ = PPPPC を日本＝1 で比べたもの
   - The Economist ビッグマック指数（GitHub 公開データ）の最新回の値段（米ドル換算）
-  - 地域名は世界銀行の国一覧、地図の形との対応は ISO 国コード表を使う
+  - 飛行時間 = 東京から首都までの最短距離 ÷ 時速830km ＋ 離着陸の0.5時間（直行便の目安）
+  - 地域名・首都の位置は世界銀行の国一覧、地図の形との対応は ISO 国コード表を使う
 """
-import csv, io, json, os, subprocess
+import csv, io, json, math, os, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 YEAR = "2026"
@@ -30,7 +32,7 @@ def imf(code):
     return {k: v[YEAR] for k, v in vals.items() if YEAR in v and v[YEAR] is not None}
 
 
-usd, ppp, grow = imf("NGDPDPC"), imf("PPPPC"), imf("NGDP_RPCH")
+usd, ppp, grow, pop = imf("NGDPDPC"), imf("PPPPC"), imf("NGDP_RPCH"), imf("LP")
 names = {k: v["label"].strip() for k, v in get("https://www.imf.org/external/datamapper/api/v1/countries")["countries"].items() if v.get("label")}
 names.update({  # IMF の正式表記を、ふだん目にする英語名に
     "GMB": "Gambia", "SSD": "South Sudan", "COG": "Congo", "TWN": "Taiwan", "TUR": "Türkiye", "CHN": "China",
@@ -45,6 +47,15 @@ FIX = {"UVK": ("XK", None, "XKX")}           # IMF独自コード（コソボ）
 _, meta = get("https://api.worldbank.org/v2/country?format=json&per_page=500")
 region_of = {m["id"]: m["region"]["value"].strip() for m in meta if m["region"]["value"] != "Aggregates"}
 region_of["TWN"] = "East Asia & Pacific"
+cap_of = {m["id"]: (m["capitalCity"], float(m["latitude"]), float(m["longitude"])) for m in meta if m.get("latitude")}
+cap_of["TWN"] = ("Taipei", 25.03, 121.56)
+TOKYO = (35.6, 139.8)
+
+
+def fly_hours(lat, lon):
+    p1, p2, dl = math.radians(TOKYO[0]), math.radians(lat), math.radians(lon - TOKYO[1])
+    km = 6371 * math.acos(min(1, math.sin(p1) * math.sin(p2) + math.cos(p1) * math.cos(p2) * math.cos(dl)))
+    return round((km / 830 + 0.5) * 2) / 2
 
 # ビッグマック（最新回）。ユーロ圏も国ごとの値段がある source-data を使う
 bm_rows = list(csv.DictReader(io.StringIO(get(
@@ -67,6 +78,9 @@ for a3 in sorted(set(usd) & set(ppp)):
         "rich": round(ppp[a3] / ppp["JPN"], 3),
         "grow": round(grow[a3], 1) if a3 in grow else None,
         "bigmacUsd": round(bigmac[a3], 2) if a3 in bigmac else None,
+        "pop": round(pop[a3], 3) if a3 in pop else None,
+        "cap": cap_of[a3x][0] if a3x in cap_of else None,
+        "fly": fly_hours(*cap_of[a3x][1:]) if a3x in cap_of and a3x != "JPN" else None,
     })
 
 out.sort(key=lambda x: x["price"])
