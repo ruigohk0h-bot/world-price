@@ -70,6 +70,7 @@ button{cursor:pointer}
 #tab-world .modes button{white-space:nowrap}
 .wnote{margin:12px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted)}
 .wnote b{color:var(--ink);font-weight:700}
+.list .more{width:100%;margin:6px 0 0;padding:14px 0;border:1px solid var(--rule);background:none;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .guide{margin:26px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .guide summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between}
 .guide summary::-webkit-details-marker{display:none}
@@ -378,7 +379,7 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
 
 <script>
 (() => {
-  const S = { data:null, rates:null, rateDate:null, rateLive:false, mode:'travel', recoW:0.5, view:'list', mapReady:false, calc:'TH' };
+  const S = { data:null, rates:null, rateDate:null, rateLive:false, mode:'travel', recoW:0.5, recoAll:false, view:'list', mapReady:false, calc:'TH' };
   const store = {
     get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } },
     set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
@@ -489,8 +490,9 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
   // ---------- 一覧 ----------
   function renderList(){
     if (S.mode === 'reco'){
-      $('#listHead').textContent = 'Ranking — おすすめ度 / 100点満点';
-      $('#list').innerHTML = recoList().map(({c, cheap, near, h, score}, i) => {
+      $('#listHead').textContent = S.recoAll ? 'Ranking — おすすめ度 / 100点満点' : 'Best 10 — おすすめ度 / 100点満点';
+      const all = recoList(), shown = S.recoAll ? all : all.slice(0, 10);
+      $('#list').innerHTML = shown.map(({c, cheap, near, h, score}, i) => {
         const col = score >= 65 ? 'var(--cheap)' : score < 40 ? 'var(--pricey)' : 'var(--ink)';
         return `<li><button class="row" data-id="${c.id}">
           <span class="rk">${i+1}</span>
@@ -498,7 +500,8 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
           <span class="nm">${esc(c.name)}<span class="en">安さ ${Math.round(cheap)}点 · 近さ ${Math.round(near)}点</span></span>
           <span class="val"><span class="num" style="color:${col}">${Math.round(score)}</span><span class="x" style="color:${col}">点</span><small>${fmtYen(travelDay(c))}/日 · 約${h}時間</small></span>
         </button></li>`;
-      }).join('');
+      }).join('') + `<li><button class="more" id="recoMore">${S.recoAll ? 'ベスト10だけにする ↑' : `残り${all.length - 10}か国も見る ↓`}</button></li>`;
+      $('#recoMore').onclick = () => { S.recoAll = !S.recoAll; renderList() };
       return;
     }
     const cs = [...S.data.countries].sort((a,b) => S.mode === 'travel' ? travelRatio(a) - travelRatio(b) : lifeRatio(b) - lifeRatio(a));
