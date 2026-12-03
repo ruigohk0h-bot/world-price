@@ -275,13 +275,21 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
     <div class="modes" role="group" aria-label="見かた">
       <button data-mode="travel" aria-pressed="true">旅行者の目線</button>
       <button data-mode="life" aria-pressed="false">暮らしの目線</button>
+      <button data-mode="reco" aria-pressed="false">おすすめ</button>
     </div>
 
-    <div class="ruler" id="ruler"><div class="track" id="track"><div class="inner">
+    <div class="reco" id="reco" hidden>
+      <p class="wnote"><b>安さ</b>（旅行1日の費用）と<b>近さ</b>（東京からの飛行時間）を100点満点で合わせた点数です。何を重視するかで順位が変わります。</p>
+      <div class="zoomrow" id="recoW">
+        <button data-rw="0.7">安さ重視</button><button data-rw="0.5" class="on">バランス</button><button data-rw="0.3">近さ重視</button>
+      </div>
+    </div>
+
+    <div class="ruler" id="ruler" data-hide-reco><div class="track" id="track"><div class="inner">
       <div class="marks" id="marks"></div>
       <div class="scale" id="scale"></div>
     </div></div></div>
-    <div class="ends"><span class="mono" id="endL">← 安い</span><span class="mono swipe">⟷ スワイプ・国旗をタップ</span><span class="mono" id="endR">高い →</span></div>
+    <div class="ends" data-hide-reco><span class="mono" id="endL">← 安い</span><span class="mono swipe">⟷ スワイプ・国旗をタップ</span><span class="mono" id="endR">高い →</span></div>
 
     <div class="shead">
       <span class="mono" id="listHead">Ranking</span>
@@ -370,7 +378,7 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
 
 <script>
 (() => {
-  const S = { data:null, rates:null, rateDate:null, rateLive:false, mode:'travel', view:'list', mapReady:false, calc:'TH' };
+  const S = { data:null, rates:null, rateDate:null, rateLive:false, mode:'travel', recoW:0.5, view:'list', mapReady:false, calc:'TH' };
   const store = {
     get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } },
     set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
@@ -397,6 +405,21 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
   const lifePower = c => c.wage.avgMonth / basket(c, LIFE);
   const lifeRatio = c => lifePower(c) / lifePower(japan());
   const ratio = (c, m=S.mode) => m === 'travel' ? travelRatio(c) : lifeRatio(c);
+  // おすすめ度：安さ点と近さ点（どちらも0〜100）を重みで合わせる
+  const flyHours = c => {
+    const r = Math.PI / 180, p1 = 35.6 * r, p2 = c.lat * r, dl = (c.lon - 139.8) * r;
+    const km = 6371 * Math.acos(Math.min(1, Math.sin(p1)*Math.sin(p2) + Math.cos(p1)*Math.cos(p2)*Math.cos(dl)));
+    return Math.round((km / 830 + 0.5) * 2) / 2;
+  };
+  function recoList(){
+    const cs = S.data.countries.filter(c => c.id !== 'JP');
+    const lr = cs.map(c => Math.log(travelRatio(c))), hs = cs.map(flyHours);
+    const lo = Math.min(...lr), hi = Math.max(...lr), h0 = Math.min(...hs), h1 = Math.max(...hs), w = S.recoW;
+    return cs.map((c, i) => {
+      const cheap = 100 * (hi - lr[i]) / (hi - lo), near = 100 * (h1 - hs[i]) / (h1 - h0);
+      return { c, cheap, near, h: hs[i], score: w * cheap + (1 - w) * near };
+    }).sort((a, b) => b.score - a.score);
+  }
   const goodness = (c, m=S.mode) => m === 'travel' ? travelRatio(c) : 1 / lifeRatio(c); // 小さいほどうれしい
 
   // 色
@@ -465,6 +488,19 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
 
   // ---------- 一覧 ----------
   function renderList(){
+    if (S.mode === 'reco'){
+      $('#listHead').textContent = 'Ranking — おすすめ度 / 100点満点';
+      $('#list').innerHTML = recoList().map(({c, cheap, near, h, score}, i) => {
+        const col = score >= 65 ? 'var(--cheap)' : score < 40 ? 'var(--pricey)' : 'var(--ink)';
+        return `<li><button class="row" data-id="${c.id}">
+          <span class="rk">${i+1}</span>
+          <img class="fl" src="${flagSrc(c,80)}" alt="" loading="lazy">
+          <span class="nm">${esc(c.name)}<span class="en">安さ ${Math.round(cheap)}点 · 近さ ${Math.round(near)}点</span></span>
+          <span class="val"><span class="num" style="color:${col}">${Math.round(score)}</span><span class="x" style="color:${col}">点</span><small>${fmtYen(travelDay(c))}/日 · 約${h}時間</small></span>
+        </button></li>`;
+      }).join('');
+      return;
+    }
     const cs = [...S.data.countries].sort((a,b) => S.mode === 'travel' ? travelRatio(a) - travelRatio(b) : lifeRatio(b) - lifeRatio(a));
     $('#listHead').textContent = S.mode === 'travel' ? 'Ranking — 旅行1日の費用 / 安い順' : 'Ranking — 給料で買える暮らし / 豊かな順';
     $('#list').innerHTML = cs.map((c,i) => {
@@ -480,7 +516,13 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
     }).join('');
   }
 
-  function renderAll(){ renderRuler(); renderList() }
+  function renderAll(){
+    const reco = S.mode === 'reco';
+    $('#reco').hidden = !reco;
+    document.querySelectorAll('[data-hide-reco]').forEach(e => e.hidden = reco);
+    if (!reco) renderRuler();
+    renderList();
+  }
 
   // ---------- 詳細（チケット） ----------
   function openSheet(id){
@@ -703,6 +745,7 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
 
   // ---------- イベント ----------
   function bind(){
+    document.querySelectorAll('[data-rw]').forEach(b => b.onclick = () => { S.recoW = +b.dataset.rw; document.querySelectorAll('[data-rw]').forEach(x => x.classList.toggle('on', x===b)); renderList() });
     $$('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; $$('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x===b)); renderAll() });
     $$('[data-wmode]').forEach(b => b.onclick = () => { W.mode = b.dataset.wmode; $$('[data-wmode]').forEach(x => x.setAttribute('aria-pressed', x===b)); if (W.ready) paintWorld() });
     $('#wzoom').onclick = e => { const b = e.target.closest('[data-wz]'); if (!b || !W.ready) return; $$('[data-wz]').forEach(x => x.classList.toggle('on', x===b)); zoomWorld(b.dataset.wz) };
