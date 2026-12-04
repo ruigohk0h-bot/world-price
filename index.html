@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>世界の物価ものさし</title>
-<meta name="description" content="40か国・地域の物価を「円でいくら？」「日本の何倍？」でひと目で比較。旅行でお得な国ランキング、現地価格→円の電卓、チップ・税金の目安つき。">
+<meta name="description" content="40か国・地域の物価を「円でいくら？」「日本の何倍？」でひと目で比較。旅行でお得な国ランキング、世界地図の色分け、チップ・税金の目安つき。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="世界の物価ものさし">
 <meta property="og:description" content="旅行でお得な国はどこ？40か国・地域の物価を「日本の何倍か」でひと目で比較。">
@@ -221,40 +221,17 @@ button{cursor:pointer}
 .tops .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tops .v{font-family:var(--mono);font-size:11.5px;font-weight:500}
 
-/* calculator */
-.curs{display:flex;gap:8px;overflow-x:auto;margin:22px -20px 0;padding:2px 20px 10px;scrollbar-width:none;scroll-snap-type:x proximity}
-.curs::-webkit-scrollbar{display:none}
-.cur{flex:none;display:flex;align-items:center;gap:7px;border:1px solid var(--rule);background:none;border-radius:999px;padding:5px 12px 5px 5px;scroll-snap-align:start}
-.cur img{width:22px;height:22px;border-radius:50%;object-fit:cover}
-.cur b{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em}
-.cur[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.board{margin-top:12px;border-top:1px solid var(--ink)}
-.bline{padding:18px 0 16px;border-bottom:1px solid var(--rule)}
-.bline .mono{display:flex;justify-content:space-between}
-.amt{display:flex;align-items:baseline;gap:10px;margin-top:6px}
-.amt input{flex:1;min-width:0;border:0;background:none;outline:none;font-family:var(--serif);font-size:60px;line-height:1.1;padding:0;color:var(--ink)}
-.amt input::placeholder{color:var(--rule)}
-.amt .u{font-size:15px;color:var(--ink2);white-space:nowrap}
-.out{font-family:var(--serif);font-size:60px;line-height:1.1;margin-top:6px;word-break:break-all}
-.out .approx{font-size:34px;color:var(--muted);margin-right:4px}
-.feel{font-size:14px;color:var(--ink2);margin-top:10px;line-height:1.7}
-.feel b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink)}
-.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.quick button{border:1px dashed var(--rule);background:none;border-radius:4px;padding:5px 9px;font-size:12px;color:var(--ink2)}
-.quick button b{font-family:var(--mono);font-weight:500;margin-left:4px;color:var(--ink)}
-.quick button:hover{border-style:solid;border-color:var(--ink)}
-
 /* tabbar */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border-top:1px solid var(--ink);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs .wrap{display:grid;grid-template-columns:1fr 1fr 1fr}
+nav.tabs .wrap{display:grid;grid-template-columns:1fr 1fr}
 nav.tabs button{border:0;background:none;padding:14px 0 15px;font-size:13.5px;white-space:nowrap;color:var(--muted);font-weight:500;display:flex;justify-content:center;align-items:baseline;gap:8px}
 nav.tabs button .mono{font-size:10px}
 nav.tabs button[aria-selected="true"]{color:var(--ink);font-weight:700}
 nav.tabs button[aria-selected="true"] .mono{color:var(--stamp)}
 nav.tabs button+button{border-left:1px solid var(--rule)}
 [hidden]{display:none!important}
-@media (min-width:640px){ .title h1{font-size:44px} .amt input,.out{font-size:76px} }
+@media (min-width:640px){ .title h1{font-size:44px} }
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
 </style>
 </head>
@@ -345,27 +322,6 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
     <p class="foot mono" id="foot3"></p>
   </section>
 
-  <!-- 電卓 -->
-  <section id="tab-calc" hidden>
-    <div class="title">
-      <h1>現地の値段を<br><em>円</em>にする</h1>
-      <p>メニューや値札の数字を、そのまま入れるだけ。</p>
-    </div>
-    <div class="curs" id="curs" role="group" aria-label="通貨"></div>
-    <div class="board">
-      <div class="bline">
-        <div class="mono"><span id="cFrom">THB</span><span id="cRate"></span></div>
-        <label class="amt"><input id="calcAmount" type="text" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="現地の値段"></label>
-      </div>
-      <div class="bline">
-        <div class="mono"><span>JPY</span><span>日本円</span></div>
-        <div class="out" id="calcYen"><span class="approx">≈</span>¥0</div>
-        <div class="feel" id="calcFeel"></div>
-      </div>
-    </div>
-    <div class="quick" id="calcChips"></div>
-    <p class="foot mono" id="foot2"></p>
-  </section>
 </main>
 
 <div class="backdrop" id="backdrop"></div>
@@ -374,12 +330,11 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
 <nav class="tabs"><div class="wrap" role="tablist">
   <button role="tab" data-tab="rank" aria-selected="true"><span class="mono">01</span>ランキング</button>
   <button role="tab" data-tab="world" aria-selected="false"><span class="mono">02</span>世界地図</button>
-  <button role="tab" data-tab="calc" aria-selected="false"><span class="mono">03</span>電卓</button>
 </div></nav>
 
 <script>
 (() => {
-  const S = { data:null, rates:null, rateDate:null, rateLive:false, mode:'travel', recoW:0.5, recoAll:false, view:'list', mapReady:false, calc:'TH' };
+  const S = { data:null, rates:null, rateDate:null, rateLive:false, mode:'travel', recoW:0.5, recoAll:false, view:'list', mapReady:false };
   const store = {
     get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } },
     set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
@@ -561,7 +516,6 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
         <div class="note"><span class="mono">Tax</span><span>${esc(c.tax)}</span></div>
       </div>
       ${c.memo ? `<p class="memo">※ ${esc(c.memo)}</p>` : ''}
-      ${c.id !== 'JP' ? `<button class="cta" data-calc="${c.id}">${esc(c.unit)}を円に計算する<span>${c.currency} → JPY</span></button>` : ''}
     `;
     $('#sheet').classList.add('on'); $('#backdrop').classList.add('on');
     $('#sheet').scrollTop = 0; document.body.style.overflow = 'hidden';
@@ -700,32 +654,6 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
       d3.zoomIdentity.translate(W.Wd/2 - k*(x0+x1)/2, (W.yTop + W.H/2) - k*(y0+y1)/2).scale(k));
   }
 
-  // ---------- 電卓 ----------
-  function initCalc(){
-    const order = [...S.data.countries].filter(c => c.id !== 'JP').sort((a,b) => travelRatio(a) - travelRatio(b));
-    $('#curs').innerHTML = order.map(c => `<button class="cur" data-cur="${c.id}" aria-pressed="false" title="${esc(c.name)}"><img src="${flagSrc(c,40)}" alt=""><b>${c.id==='HI'?'HI':c.currency}</b></button>`).join('');
-    S.calc = byId(store.get('wp_calc')) ? store.get('wp_calc') : 'TH';
-    $('#calcAmount').addEventListener('input', updateCalc);
-    updateCalc();
-  }
-  function setCalc(id){
-    S.calc = id; store.set('wp_calc', id); updateCalc();
-    const b = $(`[data-cur="${id}"]`); if (b) b.scrollIntoView({ inline:'center', block:'nearest', behavior:'smooth' });
-  }
-  function updateCalc(){
-    const c = byId(S.calc);
-    $$('.cur').forEach(b => b.setAttribute('aria-pressed', b.dataset.cur === S.calc));
-    const raw = $('#calcAmount').value.replace(/[０-９．]/g, ch => String.fromCharCode(ch.charCodeAt(0)-0xFEE0)).replace(/[,，\s]/g,'');
-    const v = parseFloat(raw) || 0, y = v * yenPer(c.currency), tr = travelRatio(c);
-    $('#cFrom').textContent = `${c.currency} · ${c.name}の${c.unit}`;
-    $('#cRate').textContent = `1 = ${fmtRate(yenPer(c.currency))} JPY`;
-    $('#calcYen').innerHTML = `<span class="approx">≈</span>¥${Math.round(y).toLocaleString('ja-JP')}`;
-    $('#calcFeel').innerHTML = v ? `${esc(c.name)}の物価は日本の ${fmtR(tr)}倍。<br>日本の感覚でいうと <b>${fmtYen(y/tr)}</b> くらいの買い物です。` : `${esc(c.name)}の物価は日本の ${fmtR(tr)}倍です。`;
-    const lab = { lunch:'ランチ', latte:'ラテ', beer:'ビール', taxi:'タクシー', hotel:'ホテル1泊' };
-    $('#calcChips').innerHTML = Object.keys(lab).filter(k => c.prices[k] != null)
-      .map(k => `<button data-v="${c.prices[k]}">${lab[k]}<b>${fmtLocal(c.prices[k])}</b></button>`).join('');
-  }
-
   // ---------- 為替 ----------
   async function loadRates(){
     const cached = store.get('wp_rates');
@@ -743,7 +671,7 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
     $('#live').classList.toggle('on', S.rateLive);
     $('#liveTxt').textContent = S.rateLive ? `為替 ${S.rateDate}` : S.rateDate ? `為替 ${S.rateDate}（保存分）` : '為替 目安値';
     const f = `為替：${S.rateLive ? S.rateDate + ' 自動更新' : '目安値'}<br>値段・給料：${S.data.updated} 時点の目安（Numbeo都市別データ・ビッグマック指数・各国の公式料金など）<br>平均月収：日本は全国平均の手取り、他の国は主に大都市の手取り<br>旅行1日＝ホテル1泊・食事2.5回・コーヒー・ビール2杯・電車4回・タクシー1回`;
-    $('#foot').innerHTML = f; $('#foot2').innerHTML = f;
+    $('#foot').innerHTML = f;
   }
 
   // ---------- イベント ----------
@@ -759,28 +687,23 @@ nav.tabs button+button{border-left:1px solid var(--rule)}
     $('#backdrop').onclick = closeSheet;
     $('#sheet').onclick = e => {
       if (e.target.closest('.close')) closeSheet();
-      const b = e.target.closest('[data-calc]');
-      if (b){ closeSheet(); $('#calcAmount').value = ''; showTab('calc'); setCalc(b.dataset.calc); setTimeout(() => $('#calcAmount').focus(), 380) }
     };
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet() });
     $$('[data-tab]').forEach(b => b.onclick = () => showTab(b.dataset.tab));
-    $('#curs').onclick = e => { const b = e.target.closest('[data-cur]'); if (b) setCalc(b.dataset.cur) };
-    $('#calcChips').onclick = e => { const b = e.target.closest('[data-v]'); if (b){ $('#calcAmount').value = b.dataset.v; updateCalc() } };
     let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(renderRuler, 120) });
   }
   function showTab(t){
     $$('[data-tab]').forEach(x => x.setAttribute('aria-selected', x.dataset.tab === t));
-    $('#tab-rank').hidden = t !== 'rank'; $('#tab-world').hidden = t !== 'world'; $('#tab-calc').hidden = t !== 'calc';
+    $('#tab-rank').hidden = t !== 'rank'; $('#tab-world').hidden = t !== 'world';
     if (t === 'world') initWorld();
     window.scrollTo(0,0);
-    if (t === 'calc'){ setTimeout(() => $(`[data-cur="${S.calc}"]`)?.scrollIntoView({ inline:'center', block:'nearest' }), 0) }
   }
 
   (async () => {
     S.data = await (await fetch('data.json')).json();
-    bind(); renderAll(); initCalc();
+    bind(); renderAll();
     await loadRates();
-    renderAll(); updateCalc();
+    renderAll();
   })();
 })();
 </script>
